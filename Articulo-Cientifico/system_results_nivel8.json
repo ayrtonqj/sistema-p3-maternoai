@@ -1,0 +1,4977 @@
+{
+  "generated_utc": "2026-12-01T22:21:38Z",
+  "balanced_rurality_split": {
+    "split_summary": {
+      "train": {
+        "departments": [
+          "Arequipa",
+          "Ayacucho",
+          "Cajamarca",
+          "Callao",
+          "Huancavelica",
+          "Huánuco",
+          "Junín",
+          "La Libertad",
+          "Lima",
+          "Piura",
+          "San Martín",
+          "Tumbes",
+          "Áncash"
+        ],
+        "n": 9820,
+        "rural_pct": 28.07,
+        "morb_pct": 23.68,
+        "cpn_pct": 10.13,
+        "regions_predominant": {
+          "Costa": 3,
+          "Sierra": 6,
+          "Selva": 2,
+          "Lima": 2
+        }
+      },
+      "val": {
+        "departments": [
+          "Apurímac",
+          "Cusco",
+          "Loreto",
+          "Madre de Dios",
+          "Moquegua",
+          "Tacna"
+        ],
+        "n": 3427,
+        "rural_pct": 28.1,
+        "morb_pct": 19.96,
+        "cpn_pct": 8.87,
+        "regions_predominant": {
+          "Costa": 2,
+          "Sierra": 2,
+          "Selva": 2,
+          "Lima": 0
+        }
+      },
+      "test": {
+        "departments": [
+          "Amazonas",
+          "Ica",
+          "Lambayeque",
+          "Pasco",
+          "Puno",
+          "Ucayali"
+        ],
+        "n": 3891,
+        "rural_pct": 28.06,
+        "morb_pct": 20.95,
+        "cpn_pct": 12.93,
+        "regions_predominant": {
+          "Costa": 2,
+          "Sierra": 2,
+          "Selva": 2,
+          "Lima": 0
+        }
+      }
+    },
+    "boot_meta": {
+      "n_strata_total": 62,
+      "n_multi_psu_strata": 55,
+      "n_lonely_strata": 7,
+      "n_clusters_total": 699
+    },
+    "tasks": {
+      "task_a_25": {
+        "models": {
+          "M1": {
+            "n": 3891,
+            "pos": 815,
+            "prev_pct": 20.95,
+            "thr": 0.285,
+            "roc_auc": 0.6226,
+            "pr_auc": 0.3371,
+            "brier": 0.1578,
+            "ece": 0.0116,
+            "w_auc": 0.6285,
+            "w_auc_ci95": [
+              0.6034,
+              0.6521
+            ],
+            "w_brier": 0.1641,
+            "w_brier_ci95": [
+              0.1561,
+              0.173
+            ],
+            "slope_global": 1.1393,
+            "slope_global_ci95": [
+              0.965,
+              1.3291
+            ],
+            "intercept_global": 0.1342,
+            "intercept_global_ci95": [
+              -0.0977,
+              0.3626
+            ],
+            "slope_rural": 1.0053,
+            "slope_rural_ci95": [
+              0.5922,
+              1.4385
+            ],
+            "slope_urban": 1.1256,
+            "slope_urban_ci95": [
+              0.9396,
+              1.3346
+            ],
+            "tpr_rural": 0.0909,
+            "tpr_rural_ci95": [
+              0.0491,
+              0.1362
+            ],
+            "tpr_urban": 0.2629,
+            "tpr_urban_ci95": [
+              0.2298,
+              0.2976
+            ],
+            "dr": 0.3458,
+            "dr_ci95": [
+              0.1845,
+              0.5474
+            ],
+            "delta_sp": -0.1285,
+            "delta_sp_ci95": [
+              -0.1466,
+              -0.11
+            ],
+            "youden_metrics": {
+              "threshold": 0.285,
+              "tp": 184,
+              "fp": 329,
+              "tn": 2747,
+              "fn": 631,
+              "sens": 0.2258,
+              "spec": 0.893,
+              "fpr": 0.107,
+              "ppv": 0.3587,
+              "npv": 0.8132,
+              "f1": 0.2771,
+              "youden_j": 0.1188,
+              "alert_rate_pct": 13.18
+            },
+            "val_roc_auc": 0.5471
+          },
+          "M2": {
+            "n": 3891,
+            "pos": 815,
+            "prev_pct": 20.95,
+            "thr": 0.255,
+            "roc_auc": 0.6293,
+            "pr_auc": 0.3301,
+            "brier": 0.158,
+            "ece": 0.0155,
+            "w_auc": 0.6337,
+            "w_auc_ci95": [
+              0.6097,
+              0.6563
+            ],
+            "w_brier": 0.1642,
+            "w_brier_ci95": [
+              0.1563,
+              0.1731
+            ],
+            "slope_global": 1.1613,
+            "slope_global_ci95": [
+              0.9886,
+              1.3263
+            ],
+            "intercept_global": 0.1753,
+            "intercept_global_ci95": [
+              -0.0625,
+              0.3943
+            ],
+            "slope_rural": 1.1107,
+            "slope_rural_ci95": [
+              0.6956,
+              1.534
+            ],
+            "slope_urban": 1.1316,
+            "slope_urban_ci95": [
+              0.9277,
+              1.3146
+            ],
+            "tpr_rural": 0.1591,
+            "tpr_rural_ci95": [
+              0.1,
+              0.2204
+            ],
+            "tpr_urban": 0.4022,
+            "tpr_urban_ci95": [
+              0.3612,
+              0.4396
+            ],
+            "dr": 0.3956,
+            "dr_ci95": [
+              0.2475,
+              0.5591
+            ],
+            "delta_sp": -0.2057,
+            "delta_sp_ci95": [
+              -0.2369,
+              -0.1747
+            ],
+            "youden_metrics": {
+              "threshold": 0.255,
+              "tp": 285,
+              "fp": 608,
+              "tn": 2468,
+              "fn": 530,
+              "sens": 0.3497,
+              "spec": 0.8023,
+              "fpr": 0.1977,
+              "ppv": 0.3191,
+              "npv": 0.8232,
+              "f1": 0.3337,
+              "youden_j": 0.152,
+              "alert_rate_pct": 22.95
+            },
+            "val_roc_auc": 0.558
+          },
+          "M3": {
+            "n": 3891,
+            "pos": 815,
+            "prev_pct": 20.95,
+            "thr": 0.235,
+            "roc_auc": 0.6262,
+            "pr_auc": 0.3311,
+            "brier": 0.1581,
+            "ece": 0.0181,
+            "w_auc": 0.6312,
+            "w_auc_ci95": [
+              0.607,
+              0.6534
+            ],
+            "w_brier": 0.1644,
+            "w_brier_ci95": [
+              0.1564,
+              0.1733
+            ],
+            "slope_global": 1.1815,
+            "slope_global_ci95": [
+              1.0023,
+              1.3573
+            ],
+            "intercept_global": 0.1926,
+            "intercept_global_ci95": [
+              -0.0433,
+              0.4181
+            ],
+            "slope_rural": 1.1237,
+            "slope_rural_ci95": [
+              0.7227,
+              1.5659
+            ],
+            "slope_urban": 1.1381,
+            "slope_urban_ci95": [
+              0.9432,
+              1.3241
+            ],
+            "tpr_rural": 0.2102,
+            "tpr_rural_ci95": [
+              0.1503,
+              0.2772
+            ],
+            "tpr_urban": 0.4867,
+            "tpr_urban_ci95": [
+              0.4477,
+              0.5231
+            ],
+            "dr": 0.4319,
+            "dr_ci95": [
+              0.3004,
+              0.571
+            ],
+            "delta_sp": -0.2346,
+            "delta_sp_ci95": [
+              -0.263,
+              -0.2028
+            ],
+            "youden_metrics": {
+              "threshold": 0.235,
+              "tp": 348,
+              "fp": 811,
+              "tn": 2265,
+              "fn": 467,
+              "sens": 0.427,
+              "spec": 0.7363,
+              "fpr": 0.2637,
+              "ppv": 0.3003,
+              "npv": 0.8291,
+              "f1": 0.3526,
+              "youden_j": 0.1633,
+              "alert_rate_pct": 29.79
+            },
+            "val_roc_auc": 0.5673
+          },
+          "M5": {
+            "n": 3891,
+            "pos": 815,
+            "prev_pct": 20.95,
+            "thr": 0.225,
+            "roc_auc": 0.6124,
+            "pr_auc": 0.3268,
+            "brier": 0.1586,
+            "ece": 0.0057,
+            "w_auc": 0.6189,
+            "w_auc_ci95": [
+              0.5941,
+              0.644
+            ],
+            "w_brier": 0.1651,
+            "w_brier_ci95": [
+              0.1566,
+              0.1747
+            ],
+            "slope_global": 1.0999,
+            "slope_global_ci95": [
+              0.9328,
+              1.2803
+            ],
+            "intercept_global": 0.1068,
+            "intercept_global_ci95": [
+              -0.1269,
+              0.3477
+            ],
+            "slope_rural": 1.0656,
+            "slope_rural_ci95": [
+              0.6643,
+              1.5115
+            ],
+            "slope_urban": 1.0437,
+            "slope_urban_ci95": [
+              0.8547,
+              1.2367
+            ],
+            "tpr_rural": 0.2841,
+            "tpr_rural_ci95": [
+              0.2093,
+              0.3616
+            ],
+            "tpr_urban": 0.4992,
+            "tpr_urban_ci95": [
+              0.4606,
+              0.5359
+            ],
+            "dr": 0.5691,
+            "dr_ci95": [
+              0.4105,
+              0.7434
+            ],
+            "delta_sp": -0.2064,
+            "delta_sp_ci95": [
+              -0.2382,
+              -0.1748
+            ],
+            "youden_metrics": {
+              "threshold": 0.225,
+              "tp": 369,
+              "fp": 907,
+              "tn": 2169,
+              "fn": 446,
+              "sens": 0.4528,
+              "spec": 0.7051,
+              "fpr": 0.2949,
+              "ppv": 0.2892,
+              "npv": 0.8294,
+              "f1": 0.3529,
+              "youden_j": 0.1579,
+              "alert_rate_pct": 32.79
+            },
+            "val_roc_auc": 0.5691
+          },
+          "M5_ABL": {
+            "n": 3891,
+            "pos": 815,
+            "prev_pct": 20.95,
+            "thr": 0.24,
+            "roc_auc": 0.6163,
+            "pr_auc": 0.3267,
+            "brier": 0.1586,
+            "ece": 0.0181,
+            "w_auc": 0.6254,
+            "w_auc_ci95": [
+              0.5995,
+              0.6496
+            ],
+            "w_brier": 0.165,
+            "w_brier_ci95": [
+              0.1566,
+              0.1743
+            ],
+            "slope_global": 1.2015,
+            "slope_global_ci95": [
+              1.0134,
+              1.3995
+            ],
+            "intercept_global": 0.2412,
+            "intercept_global_ci95": [
+              -0.022,
+              0.4933
+            ],
+            "slope_rural": 1.2562,
+            "slope_rural_ci95": [
+              0.8248,
+              1.7383
+            ],
+            "slope_urban": 1.1128,
+            "slope_urban_ci95": [
+              0.9054,
+              1.3281
+            ],
+            "tpr_rural": 0.1705,
+            "tpr_rural_ci95": [
+              0.1125,
+              0.2281
+            ],
+            "tpr_urban": 0.3959,
+            "tpr_urban_ci95": [
+              0.3583,
+              0.4309
+            ],
+            "dr": 0.4305,
+            "dr_ci95": [
+              0.2807,
+              0.5867
+            ],
+            "delta_sp": -0.1796,
+            "delta_sp_ci95": [
+              -0.2045,
+              -0.1534
+            ],
+            "youden_metrics": {
+              "threshold": 0.24,
+              "tp": 283,
+              "fp": 633,
+              "tn": 2443,
+              "fn": 532,
+              "sens": 0.3472,
+              "spec": 0.7942,
+              "fpr": 0.2058,
+              "ppv": 0.309,
+              "npv": 0.8212,
+              "f1": 0.327,
+              "youden_j": 0.1415,
+              "alert_rate_pct": 23.54
+            },
+            "val_roc_auc": 0.5649
+          }
+        },
+        "pairwise_holm": [
+          {
+            "pair": "M1 vs. M2",
+            "delta_w_auc": -0.0052,
+            "delta_w_auc_ci95": [
+              -0.0203,
+              0.0106
+            ],
+            "p_boot_auc": 0.548,
+            "delta_w_brier": -0.0001,
+            "delta_w_brier_ci95": [
+              -0.0013,
+              0.0011
+            ],
+            "p_boot_brier": 0.808,
+            "p_holm_auc": 1.0,
+            "p_holm_brier": 1.0
+          },
+          {
+            "pair": "M1 vs. M3",
+            "delta_w_auc": -0.0027,
+            "delta_w_auc_ci95": [
+              -0.0185,
+              0.0139
+            ],
+            "p_boot_auc": 0.806,
+            "delta_w_brier": -0.0003,
+            "delta_w_brier_ci95": [
+              -0.0015,
+              0.001
+            ],
+            "p_boot_brier": 0.628,
+            "p_holm_auc": 1.0,
+            "p_holm_brier": 1.0
+          },
+          {
+            "pair": "M1 vs. M5",
+            "delta_w_auc": 0.0096,
+            "delta_w_auc_ci95": [
+              -0.0082,
+              0.0278
+            ],
+            "p_boot_auc": 0.314,
+            "delta_w_brier": -0.001,
+            "delta_w_brier_ci95": [
+              -0.0023,
+              0.0003
+            ],
+            "p_boot_brier": 0.134,
+            "p_holm_auc": 1.0,
+            "p_holm_brier": 1.0
+          },
+          {
+            "pair": "M1 vs. M5_ABL",
+            "delta_w_auc": 0.0031,
+            "delta_w_auc_ci95": [
+              -0.015,
+              0.0217
+            ],
+            "p_boot_auc": 0.752,
+            "delta_w_brier": -0.0009,
+            "delta_w_brier_ci95": [
+              -0.0022,
+              0.0004
+            ],
+            "p_boot_brier": 0.198,
+            "p_holm_auc": 1.0,
+            "p_holm_brier": 1.0
+          },
+          {
+            "pair": "M2 vs. M3",
+            "delta_w_auc": 0.0025,
+            "delta_w_auc_ci95": [
+              -0.0031,
+              0.0081
+            ],
+            "p_boot_auc": 0.396,
+            "delta_w_brier": -0.0002,
+            "delta_w_brier_ci95": [
+              -0.0007,
+              0.0003
+            ],
+            "p_boot_brier": 0.572,
+            "p_holm_auc": 1.0,
+            "p_holm_brier": 1.0
+          },
+          {
+            "pair": "M2 vs. M5",
+            "delta_w_auc": 0.0148,
+            "delta_w_auc_ci95": [
+              0.0026,
+              0.0284
+            ],
+            "p_boot_auc": 0.026,
+            "delta_w_brier": -0.0009,
+            "delta_w_brier_ci95": [
+              -0.0021,
+              0.0002
+            ],
+            "p_boot_brier": 0.132,
+            "p_holm_auc": 0.26,
+            "p_holm_brier": 1.0
+          },
+          {
+            "pair": "M2 vs. M5_ABL",
+            "delta_w_auc": 0.0082,
+            "delta_w_auc_ci95": [
+              -0.0023,
+              0.0195
+            ],
+            "p_boot_auc": 0.13,
+            "delta_w_brier": -0.0007,
+            "delta_w_brier_ci95": [
+              -0.0018,
+              0.0003
+            ],
+            "p_boot_brier": 0.192,
+            "p_holm_auc": 0.91,
+            "p_holm_brier": 1.0
+          },
+          {
+            "pair": "M3 vs. M5",
+            "delta_w_auc": 0.0123,
+            "delta_w_auc_ci95": [
+              0.0002,
+              0.0248
+            ],
+            "p_boot_auc": 0.05,
+            "delta_w_brier": -0.0007,
+            "delta_w_brier_ci95": [
+              -0.0018,
+              0.0002
+            ],
+            "p_boot_brier": 0.144,
+            "p_holm_auc": 0.45,
+            "p_holm_brier": 1.0
+          },
+          {
+            "pair": "M3 vs. M5_ABL",
+            "delta_w_auc": 0.0058,
+            "delta_w_auc_ci95": [
+              -0.0051,
+              0.0165
+            ],
+            "p_boot_auc": 0.318,
+            "delta_w_brier": -0.0006,
+            "delta_w_brier_ci95": [
+              -0.0015,
+              0.0003
+            ],
+            "p_boot_brier": 0.218,
+            "p_holm_auc": 1.0,
+            "p_holm_brier": 1.0
+          },
+          {
+            "pair": "M5 vs. M5_ABL",
+            "delta_w_auc": -0.0065,
+            "delta_w_auc_ci95": [
+              -0.0138,
+              0.0011
+            ],
+            "p_boot_auc": 0.092,
+            "delta_w_brier": 0.0002,
+            "delta_w_brier_ci95": [
+              -0.0004,
+              0.0007
+            ],
+            "p_boot_brier": 0.536,
+            "p_holm_auc": 0.736,
+            "p_holm_brier": 1.0
+          }
+        ]
+      },
+      "task_b_xent_22": {
+        "models": {
+          "M1": {
+            "n": 3891,
+            "pos": 503,
+            "prev_pct": 12.93,
+            "thr": 0.105,
+            "roc_auc": 0.6013,
+            "pr_auc": 0.1808,
+            "brier": 0.1122,
+            "ece": 0.0324,
+            "w_auc": 0.5827,
+            "w_auc_ci95": [
+              0.5522,
+              0.6148
+            ],
+            "w_brier": 0.1182,
+            "w_brier_ci95": [
+              0.1076,
+              0.1286
+            ],
+            "slope_global": 0.9638,
+            "slope_global_ci95": [
+              0.671,
+              1.2303
+            ],
+            "intercept_global": 0.2492,
+            "intercept_global_ci95": [
+              -0.4195,
+              0.8462
+            ],
+            "slope_rural": 0.711,
+            "slope_rural_ci95": [
+              0.2343,
+              1.2142
+            ],
+            "slope_urban": 1.1082,
+            "slope_urban_ci95": [
+              0.7606,
+              1.4288
+            ],
+            "tpr_rural": 0.2361,
+            "tpr_rural_ci95": [
+              0.1629,
+              0.3136
+            ],
+            "tpr_urban": 0.5265,
+            "tpr_urban_ci95": [
+              0.4751,
+              0.5792
+            ],
+            "dr": 0.4485,
+            "dr_ci95": [
+              0.3064,
+              0.6122
+            ],
+            "delta_sp": -0.1557,
+            "delta_sp_ci95": [
+              -0.1878,
+              -0.1243
+            ],
+            "youden_metrics": {
+              "threshold": 0.105,
+              "tp": 223,
+              "fp": 929,
+              "tn": 2459,
+              "fn": 280,
+              "sens": 0.4433,
+              "spec": 0.7258,
+              "fpr": 0.2742,
+              "ppv": 0.1936,
+              "npv": 0.8978,
+              "f1": 0.2695,
+              "youden_j": 0.1691,
+              "alert_rate_pct": 29.61
+            },
+            "val_roc_auc": 0.5675
+          },
+          "M2": {
+            "n": 3891,
+            "pos": 503,
+            "prev_pct": 12.93,
+            "thr": 0.11,
+            "roc_auc": 0.6023,
+            "pr_auc": 0.1772,
+            "brier": 0.1116,
+            "ece": 0.0248,
+            "w_auc": 0.5922,
+            "w_auc_ci95": [
+              0.5575,
+              0.6247
+            ],
+            "w_brier": 0.1173,
+            "w_brier_ci95": [
+              0.1069,
+              0.1275
+            ],
+            "slope_global": 0.9409,
+            "slope_global_ci95": [
+              0.667,
+              1.2
+            ],
+            "intercept_global": 0.1057,
+            "intercept_global_ci95": [
+              -0.4795,
+              0.6679
+            ],
+            "slope_rural": 0.9015,
+            "slope_rural_ci95": [
+              0.434,
+              1.3463
+            ],
+            "slope_urban": 0.9898,
+            "slope_urban_ci95": [
+              0.6715,
+              1.2959
+            ],
+            "tpr_rural": 0.3889,
+            "tpr_rural_ci95": [
+              0.3106,
+              0.4621
+            ],
+            "tpr_urban": 0.5655,
+            "tpr_urban_ci95": [
+              0.516,
+              0.6185
+            ],
+            "dr": 0.6877,
+            "dr_ci95": [
+              0.5469,
+              0.838
+            ],
+            "delta_sp": -0.108,
+            "delta_sp_ci95": [
+              -0.148,
+              -0.0676
+            ],
+            "youden_metrics": {
+              "threshold": 0.11,
+              "tp": 259,
+              "fp": 1237,
+              "tn": 2151,
+              "fn": 244,
+              "sens": 0.5149,
+              "spec": 0.6349,
+              "fpr": 0.3651,
+              "ppv": 0.1731,
+              "npv": 0.8981,
+              "f1": 0.2591,
+              "youden_j": 0.1498,
+              "alert_rate_pct": 38.45
+            },
+            "val_roc_auc": 0.5943
+          },
+          "M3": {
+            "n": 3891,
+            "pos": 503,
+            "prev_pct": 12.93,
+            "thr": 0.11,
+            "roc_auc": 0.607,
+            "pr_auc": 0.1751,
+            "brier": 0.1116,
+            "ece": 0.0239,
+            "w_auc": 0.5955,
+            "w_auc_ci95": [
+              0.5626,
+              0.6277
+            ],
+            "w_brier": 0.1174,
+            "w_brier_ci95": [
+              0.1068,
+              0.1275
+            ],
+            "slope_global": 0.9471,
+            "slope_global_ci95": [
+              0.6753,
+              1.2116
+            ],
+            "intercept_global": 0.1139,
+            "intercept_global_ci95": [
+              -0.4565,
+              0.6558
+            ],
+            "slope_rural": 0.8722,
+            "slope_rural_ci95": [
+              0.3995,
+              1.3422
+            ],
+            "slope_urban": 0.9942,
+            "slope_urban_ci95": [
+              0.6827,
+              1.3088
+            ],
+            "tpr_rural": 0.4306,
+            "tpr_rural_ci95": [
+              0.3542,
+              0.5111
+            ],
+            "tpr_urban": 0.5627,
+            "tpr_urban_ci95": [
+              0.5073,
+              0.6122
+            ],
+            "dr": 0.7652,
+            "dr_ci95": [
+              0.6167,
+              0.9383
+            ],
+            "delta_sp": -0.0468,
+            "delta_sp_ci95": [
+              -0.0864,
+              -0.0069
+            ],
+            "youden_metrics": {
+              "threshold": 0.11,
+              "tp": 264,
+              "fp": 1221,
+              "tn": 2167,
+              "fn": 239,
+              "sens": 0.5249,
+              "spec": 0.6396,
+              "fpr": 0.3604,
+              "ppv": 0.1778,
+              "npv": 0.9007,
+              "f1": 0.2656,
+              "youden_j": 0.1645,
+              "alert_rate_pct": 38.16
+            },
+            "val_roc_auc": 0.6058
+          },
+          "M5": {
+            "n": 3891,
+            "pos": 503,
+            "prev_pct": 12.93,
+            "thr": 0.1,
+            "roc_auc": 0.5853,
+            "pr_auc": 0.1672,
+            "brier": 0.1127,
+            "ece": 0.033,
+            "w_auc": 0.5732,
+            "w_auc_ci95": [
+              0.5421,
+              0.6037
+            ],
+            "w_brier": 0.1185,
+            "w_brier_ci95": [
+              0.1075,
+              0.129
+            ],
+            "slope_global": 0.6143,
+            "slope_global_ci95": [
+              0.3946,
+              0.8125
+            ],
+            "intercept_global": -0.5339,
+            "intercept_global_ci95": [
+              -1.0384,
+              -0.0993
+            ],
+            "slope_rural": 0.7027,
+            "slope_rural_ci95": [
+              0.2721,
+              1.1025
+            ],
+            "slope_urban": 0.6043,
+            "slope_urban_ci95": [
+              0.3549,
+              0.84
+            ],
+            "tpr_rural": 0.375,
+            "tpr_rural_ci95": [
+              0.2965,
+              0.4575
+            ],
+            "tpr_urban": 0.5515,
+            "tpr_urban_ci95": [
+              0.4947,
+              0.6006
+            ],
+            "dr": 0.6799,
+            "dr_ci95": [
+              0.5239,
+              0.85
+            ],
+            "delta_sp": -0.126,
+            "delta_sp_ci95": [
+              -0.1645,
+              -0.0863
+            ],
+            "youden_metrics": {
+              "threshold": 0.1,
+              "tp": 252,
+              "fp": 1280,
+              "tn": 2108,
+              "fn": 251,
+              "sens": 0.501,
+              "spec": 0.6222,
+              "fpr": 0.3778,
+              "ppv": 0.1645,
+              "npv": 0.8936,
+              "f1": 0.2477,
+              "youden_j": 0.1232,
+              "alert_rate_pct": 39.37
+            },
+            "val_roc_auc": 0.6014
+          },
+          "M5_ABL": {
+            "n": 3891,
+            "pos": 503,
+            "prev_pct": 12.93,
+            "thr": 0.11,
+            "roc_auc": 0.5956,
+            "pr_auc": 0.1713,
+            "brier": 0.112,
+            "ece": 0.0295,
+            "w_auc": 0.5806,
+            "w_auc_ci95": [
+              0.5487,
+              0.6118
+            ],
+            "w_brier": 0.1179,
+            "w_brier_ci95": [
+              0.1072,
+              0.1282
+            ],
+            "slope_global": 0.8982,
+            "slope_global_ci95": [
+              0.6274,
+              1.1486
+            ],
+            "intercept_global": 0.0523,
+            "intercept_global_ci95": [
+              -0.5379,
+              0.5803
+            ],
+            "slope_rural": 0.8144,
+            "slope_rural_ci95": [
+              0.3284,
+              1.2808
+            ],
+            "slope_urban": 0.9482,
+            "slope_urban_ci95": [
+              0.6432,
+              1.2384
+            ],
+            "tpr_rural": 0.3542,
+            "tpr_rural_ci95": [
+              0.2714,
+              0.4359
+            ],
+            "tpr_urban": 0.4708,
+            "tpr_urban_ci95": [
+              0.4173,
+              0.5215
+            ],
+            "dr": 0.7523,
+            "dr_ci95": [
+              0.5665,
+              0.9455
+            ],
+            "delta_sp": -0.051,
+            "delta_sp_ci95": [
+              -0.088,
+              -0.0111
+            ],
+            "youden_metrics": {
+              "threshold": 0.11,
+              "tp": 220,
+              "fp": 1031,
+              "tn": 2357,
+              "fn": 283,
+              "sens": 0.4374,
+              "spec": 0.6957,
+              "fpr": 0.3043,
+              "ppv": 0.1759,
+              "npv": 0.8928,
+              "f1": 0.2509,
+              "youden_j": 0.1331,
+              "alert_rate_pct": 32.15
+            },
+            "val_roc_auc": 0.607
+          }
+        },
+        "pairwise_holm": [
+          {
+            "pair": "M1 vs. M2",
+            "delta_w_auc": -0.0095,
+            "delta_w_auc_ci95": [
+              -0.0318,
+              0.0124
+            ],
+            "p_boot_auc": 0.432,
+            "delta_w_brier": 0.0009,
+            "delta_w_brier_ci95": [
+              0.0002,
+              0.0016
+            ],
+            "p_boot_brier": 0.012,
+            "p_holm_auc": 1.0,
+            "p_holm_brier": 0.06
+          },
+          {
+            "pair": "M1 vs. M3",
+            "delta_w_auc": -0.0128,
+            "delta_w_auc_ci95": [
+              -0.0364,
+              0.0112
+            ],
+            "p_boot_auc": 0.282,
+            "delta_w_brier": 0.0008,
+            "delta_w_brier_ci95": [
+              0.0001,
+              0.0016
+            ],
+            "p_boot_brier": 0.008,
+            "p_holm_auc": 1.0,
+            "p_holm_brier": 0.056
+          },
+          {
+            "pair": "M1 vs. M5",
+            "delta_w_auc": 0.0094,
+            "delta_w_auc_ci95": [
+              -0.0189,
+              0.0379
+            ],
+            "p_boot_auc": 0.506,
+            "delta_w_brier": -0.0003,
+            "delta_w_brier_ci95": [
+              -0.0012,
+              0.0006
+            ],
+            "p_boot_brier": 0.436,
+            "p_holm_auc": 1.0,
+            "p_holm_brier": 1.0
+          },
+          {
+            "pair": "M1 vs. M5_ABL",
+            "delta_w_auc": 0.0021,
+            "delta_w_auc_ci95": [
+              -0.0264,
+              0.0289
+            ],
+            "p_boot_auc": 0.864,
+            "delta_w_brier": 0.0003,
+            "delta_w_brier_ci95": [
+              -0.0004,
+              0.0011
+            ],
+            "p_boot_brier": 0.422,
+            "p_holm_auc": 1.0,
+            "p_holm_brier": 1.0
+          },
+          {
+            "pair": "M2 vs. M3",
+            "delta_w_auc": -0.0033,
+            "delta_w_auc_ci95": [
+              -0.0126,
+              0.0055
+            ],
+            "p_boot_auc": 0.418,
+            "delta_w_brier": -0.0,
+            "delta_w_brier_ci95": [
+              -0.0003,
+              0.0002
+            ],
+            "p_boot_brier": 0.872,
+            "p_holm_auc": 1.0,
+            "p_holm_brier": 1.0
+          },
+          {
+            "pair": "M2 vs. M5",
+            "delta_w_auc": 0.0189,
+            "delta_w_auc_ci95": [
+              0.0036,
+              0.0351
+            ],
+            "p_boot_auc": 0.012,
+            "delta_w_brier": -0.0012,
+            "delta_w_brier_ci95": [
+              -0.0019,
+              -0.0006
+            ],
+            "p_boot_brier": 0.0,
+            "p_holm_auc": 0.108,
+            "p_holm_brier": 0.0
+          },
+          {
+            "pair": "M2 vs. M5_ABL",
+            "delta_w_auc": 0.0116,
+            "delta_w_auc_ci95": [
+              -0.0008,
+              0.0247
+            ],
+            "p_boot_auc": 0.072,
+            "delta_w_brier": -0.0005,
+            "delta_w_brier_ci95": [
+              -0.001,
+              -0.0001
+            ],
+            "p_boot_brier": 0.026,
+            "p_holm_auc": 0.504,
+            "p_holm_brier": 0.104
+          },
+          {
+            "pair": "M3 vs. M5",
+            "delta_w_auc": 0.0222,
+            "delta_w_auc_ci95": [
+              0.009,
+              0.0362
+            ],
+            "p_boot_auc": 0.002,
+            "delta_w_brier": -0.0012,
+            "delta_w_brier_ci95": [
+              -0.0018,
+              -0.0007
+            ],
+            "p_boot_brier": 0.0,
+            "p_holm_auc": 0.02,
+            "p_holm_brier": 0.0
+          },
+          {
+            "pair": "M3 vs. M5_ABL",
+            "delta_w_auc": 0.0149,
+            "delta_w_auc_ci95": [
+              0.0033,
+              0.0284
+            ],
+            "p_boot_auc": 0.016,
+            "delta_w_brier": -0.0005,
+            "delta_w_brier_ci95": [
+              -0.0009,
+              -0.0001
+            ],
+            "p_boot_brier": 0.01,
+            "p_holm_auc": 0.128,
+            "p_holm_brier": 0.06
+          },
+          {
+            "pair": "M5 vs. M5_ABL",
+            "delta_w_auc": -0.0073,
+            "delta_w_auc_ci95": [
+              -0.0164,
+              0.0018
+            ],
+            "p_boot_auc": 0.106,
+            "delta_w_brier": 0.0007,
+            "delta_w_brier_ci95": [
+              0.0003,
+              0.0011
+            ],
+            "p_boot_brier": 0.0,
+            "p_holm_auc": 0.636,
+            "p_holm_brier": 0.0
+          }
+        ]
+      },
+      "task_b_t1_25": {
+        "models": {
+          "M1": {
+            "n": 3891,
+            "pos": 503,
+            "prev_pct": 12.93,
+            "thr": 0.095,
+            "roc_auc": 0.6136,
+            "pr_auc": 0.1853,
+            "brier": 0.1119,
+            "ece": 0.0345,
+            "w_auc": 0.6055,
+            "w_auc_ci95": [
+              0.5772,
+              0.6356
+            ],
+            "w_brier": 0.1177,
+            "w_brier_ci95": [
+              0.1071,
+              0.128
+            ],
+            "slope_global": 0.9363,
+            "slope_global_ci95": [
+              0.7078,
+              1.1674
+            ],
+            "intercept_global": 0.1958,
+            "intercept_global_ci95": [
+              -0.3036,
+              0.705
+            ],
+            "slope_rural": 0.7647,
+            "slope_rural_ci95": [
+              0.3622,
+              1.2235
+            ],
+            "slope_urban": 1.0229,
+            "slope_urban_ci95": [
+              0.7317,
+              1.3039
+            ],
+            "tpr_rural": 0.4097,
+            "tpr_rural_ci95": [
+              0.3267,
+              0.4923
+            ],
+            "tpr_urban": 0.61,
+            "tpr_urban_ci95": [
+              0.5593,
+              0.6622
+            ],
+            "dr": 0.6716,
+            "dr_ci95": [
+              0.534,
+              0.8316
+            ],
+            "delta_sp": -0.1285,
+            "delta_sp_ci95": [
+              -0.1661,
+              -0.0895
+            ],
+            "youden_metrics": {
+              "threshold": 0.095,
+              "tp": 278,
+              "fp": 1279,
+              "tn": 2109,
+              "fn": 225,
+              "sens": 0.5527,
+              "spec": 0.6225,
+              "fpr": 0.3775,
+              "ppv": 0.1785,
+              "npv": 0.9036,
+              "f1": 0.2699,
+              "youden_j": 0.1752,
+              "alert_rate_pct": 40.02
+            },
+            "val_roc_auc": 0.5829
+          },
+          "M2": {
+            "n": 3891,
+            "pos": 503,
+            "prev_pct": 12.93,
+            "thr": 0.1,
+            "roc_auc": 0.6191,
+            "pr_auc": 0.1834,
+            "brier": 0.1112,
+            "ece": 0.025,
+            "w_auc": 0.6128,
+            "w_auc_ci95": [
+              0.5843,
+              0.6448
+            ],
+            "w_brier": 0.1168,
+            "w_brier_ci95": [
+              0.1064,
+              0.127
+            ],
+            "slope_global": 0.9483,
+            "slope_global_ci95": [
+              0.7375,
+              1.1713
+            ],
+            "intercept_global": 0.1133,
+            "intercept_global_ci95": [
+              -0.3433,
+              0.5925
+            ],
+            "slope_rural": 1.0608,
+            "slope_rural_ci95": [
+              0.6743,
+              1.4573
+            ],
+            "slope_urban": 0.929,
+            "slope_urban_ci95": [
+              0.6642,
+              1.2007
+            ],
+            "tpr_rural": 0.5694,
+            "tpr_rural_ci95": [
+              0.5,
+              0.64
+            ],
+            "tpr_urban": 0.6657,
+            "tpr_urban_ci95": [
+              0.6188,
+              0.7147
+            ],
+            "dr": 0.8554,
+            "dr_ci95": [
+              0.7344,
+              0.9768
+            ],
+            "delta_sp": -0.0681,
+            "delta_sp_ci95": [
+              -0.1122,
+              -0.0252
+            ],
+            "youden_metrics": {
+              "threshold": 0.1,
+              "tp": 321,
+              "fp": 1555,
+              "tn": 1833,
+              "fn": 182,
+              "sens": 0.6382,
+              "spec": 0.541,
+              "fpr": 0.459,
+              "ppv": 0.1711,
+              "npv": 0.9097,
+              "f1": 0.2699,
+              "youden_j": 0.1792,
+              "alert_rate_pct": 48.21
+            },
+            "val_roc_auc": 0.6013
+          },
+          "M3": {
+            "n": 3891,
+            "pos": 503,
+            "prev_pct": 12.93,
+            "thr": 0.105,
+            "roc_auc": 0.6225,
+            "pr_auc": 0.1821,
+            "brier": 0.1113,
+            "ece": 0.0272,
+            "w_auc": 0.617,
+            "w_auc_ci95": [
+              0.589,
+              0.6482
+            ],
+            "w_brier": 0.117,
+            "w_brier_ci95": [
+              0.1065,
+              0.1271
+            ],
+            "slope_global": 0.9526,
+            "slope_global_ci95": [
+              0.733,
+              1.1835
+            ],
+            "intercept_global": 0.1316,
+            "intercept_global_ci95": [
+              -0.3425,
+              0.618
+            ],
+            "slope_rural": 1.0532,
+            "slope_rural_ci95": [
+              0.7013,
+              1.4348
+            ],
+            "slope_urban": 0.9235,
+            "slope_urban_ci95": [
+              0.6581,
+              1.1988
+            ],
+            "tpr_rural": 0.5486,
+            "tpr_rural_ci95": [
+              0.4823,
+              0.6164
+            ],
+            "tpr_urban": 0.585,
+            "tpr_urban_ci95": [
+              0.5303,
+              0.639
+            ],
+            "dr": 0.9379,
+            "dr_ci95": [
+              0.8083,
+              1.0979
+            ],
+            "delta_sp": -0.0225,
+            "delta_sp_ci95": [
+              -0.0617,
+              0.0197
+            ],
+            "youden_metrics": {
+              "threshold": 0.105,
+              "tp": 289,
+              "fp": 1299,
+              "tn": 2089,
+              "fn": 214,
+              "sens": 0.5746,
+              "spec": 0.6166,
+              "fpr": 0.3834,
+              "ppv": 0.182,
+              "npv": 0.9071,
+              "f1": 0.2764,
+              "youden_j": 0.1911,
+              "alert_rate_pct": 40.81
+            },
+            "val_roc_auc": 0.6116
+          },
+          "M5": {
+            "n": 3891,
+            "pos": 503,
+            "prev_pct": 12.93,
+            "thr": 0.115,
+            "roc_auc": 0.6276,
+            "pr_auc": 0.2402,
+            "brier": 0.109,
+            "ece": 0.0319,
+            "w_auc": 0.6128,
+            "w_auc_ci95": [
+              0.5835,
+              0.6437
+            ],
+            "w_brier": 0.1152,
+            "w_brier_ci95": [
+              0.1048,
+              0.1253
+            ],
+            "slope_global": 0.6525,
+            "slope_global_ci95": [
+              0.5211,
+              0.794
+            ],
+            "intercept_global": -0.4015,
+            "intercept_global_ci95": [
+              -0.6991,
+              -0.0882
+            ],
+            "slope_rural": 0.7761,
+            "slope_rural_ci95": [
+              0.5637,
+              0.9982
+            ],
+            "slope_urban": 0.5984,
+            "slope_urban_ci95": [
+              0.4467,
+              0.773
+            ],
+            "tpr_rural": 0.3472,
+            "tpr_rural_ci95": [
+              0.2666,
+              0.4252
+            ],
+            "tpr_urban": 0.415,
+            "tpr_urban_ci95": [
+              0.3694,
+              0.4692
+            ],
+            "dr": 0.8366,
+            "dr_ci95": [
+              0.6364,
+              1.0405
+            ],
+            "delta_sp": -0.0707,
+            "delta_sp_ci95": [
+              -0.1064,
+              -0.0353
+            ],
+            "youden_metrics": {
+              "threshold": 0.115,
+              "tp": 199,
+              "fp": 822,
+              "tn": 2566,
+              "fn": 304,
+              "sens": 0.3956,
+              "spec": 0.7574,
+              "fpr": 0.2426,
+              "ppv": 0.1949,
+              "npv": 0.8941,
+              "f1": 0.2612,
+              "youden_j": 0.153,
+              "alert_rate_pct": 26.24
+            },
+            "val_roc_auc": 0.6176
+          },
+          "M5_ABL": {
+            "n": 3891,
+            "pos": 503,
+            "prev_pct": 12.93,
+            "thr": 0.105,
+            "roc_auc": 0.6064,
+            "pr_auc": 0.1736,
+            "brier": 0.1121,
+            "ece": 0.0348,
+            "w_auc": 0.5999,
+            "w_auc_ci95": [
+              0.571,
+              0.6308
+            ],
+            "w_brier": 0.1178,
+            "w_brier_ci95": [
+              0.1072,
+              0.1281
+            ],
+            "slope_global": 0.7681,
+            "slope_global_ci95": [
+              0.5867,
+              0.9531
+            ],
+            "intercept_global": -0.2005,
+            "intercept_global_ci95": [
+              -0.6113,
+              0.2313
+            ],
+            "slope_rural": 0.8187,
+            "slope_rural_ci95": [
+              0.4827,
+              1.1478
+            ],
+            "slope_urban": 0.759,
+            "slope_urban_ci95": [
+              0.5407,
+              0.9928
+            ],
+            "tpr_rural": 0.4167,
+            "tpr_rural_ci95": [
+              0.3433,
+              0.4903
+            ],
+            "tpr_urban": 0.4735,
+            "tpr_urban_ci95": [
+              0.4215,
+              0.5268
+            ],
+            "dr": 0.8799,
+            "dr_ci95": [
+              0.7066,
+              1.0637
+            ],
+            "delta_sp": -0.013,
+            "delta_sp_ci95": [
+              -0.0515,
+              0.0267
+            ],
+            "youden_metrics": {
+              "threshold": 0.105,
+              "tp": 230,
+              "fp": 1057,
+              "tn": 2331,
+              "fn": 273,
+              "sens": 0.4573,
+              "spec": 0.688,
+              "fpr": 0.312,
+              "ppv": 0.1787,
+              "npv": 0.8952,
+              "f1": 0.257,
+              "youden_j": 0.1453,
+              "alert_rate_pct": 33.08
+            },
+            "val_roc_auc": 0.6051
+          }
+        },
+        "pairwise_holm": [
+          {
+            "pair": "M1 vs. M2",
+            "delta_w_auc": -0.0072,
+            "delta_w_auc_ci95": [
+              -0.0292,
+              0.0138
+            ],
+            "p_boot_auc": 0.502,
+            "delta_w_brier": 0.0009,
+            "delta_w_brier_ci95": [
+              0.0002,
+              0.0016
+            ],
+            "p_boot_brier": 0.01,
+            "p_holm_auc": 1.0,
+            "p_holm_brier": 0.08
+          },
+          {
+            "pair": "M1 vs. M3",
+            "delta_w_auc": -0.0115,
+            "delta_w_auc_ci95": [
+              -0.0332,
+              0.0102
+            ],
+            "p_boot_auc": 0.278,
+            "delta_w_brier": 0.0007,
+            "delta_w_brier_ci95": [
+              0.0001,
+              0.0015
+            ],
+            "p_boot_brier": 0.03,
+            "p_holm_auc": 1.0,
+            "p_holm_brier": 0.18
+          },
+          {
+            "pair": "M1 vs. M5",
+            "delta_w_auc": -0.0073,
+            "delta_w_auc_ci95": [
+              -0.0353,
+              0.0222
+            ],
+            "p_boot_auc": 0.594,
+            "delta_w_brier": 0.0025,
+            "delta_w_brier_ci95": [
+              0.0003,
+              0.005
+            ],
+            "p_boot_brier": 0.032,
+            "p_holm_auc": 1.0,
+            "p_holm_brier": 0.18
+          },
+          {
+            "pair": "M1 vs. M5_ABL",
+            "delta_w_auc": 0.0056,
+            "delta_w_auc_ci95": [
+              -0.0198,
+              0.0286
+            ],
+            "p_boot_auc": 0.65,
+            "delta_w_brier": -0.0001,
+            "delta_w_brier_ci95": [
+              -0.0009,
+              0.0008
+            ],
+            "p_boot_brier": 0.824,
+            "p_holm_auc": 1.0,
+            "p_holm_brier": 0.824
+          },
+          {
+            "pair": "M2 vs. M3",
+            "delta_w_auc": -0.0043,
+            "delta_w_auc_ci95": [
+              -0.0119,
+              0.0029
+            ],
+            "p_boot_auc": 0.258,
+            "delta_w_brier": -0.0001,
+            "delta_w_brier_ci95": [
+              -0.0004,
+              0.0001
+            ],
+            "p_boot_brier": 0.294,
+            "p_holm_auc": 1.0,
+            "p_holm_brier": 0.588
+          },
+          {
+            "pair": "M2 vs. M5",
+            "delta_w_auc": -0.0001,
+            "delta_w_auc_ci95": [
+              -0.0222,
+              0.0209
+            ],
+            "p_boot_auc": 0.978,
+            "delta_w_brier": 0.0016,
+            "delta_w_brier_ci95": [
+              -0.0004,
+              0.004
+            ],
+            "p_boot_brier": 0.122,
+            "p_holm_auc": 1.0,
+            "p_holm_brier": 0.376
+          },
+          {
+            "pair": "M2 vs. M5_ABL",
+            "delta_w_auc": 0.0128,
+            "delta_w_auc_ci95": [
+              0.0019,
+              0.0253
+            ],
+            "p_boot_auc": 0.026,
+            "delta_w_brier": -0.001,
+            "delta_w_brier_ci95": [
+              -0.0015,
+              -0.0004
+            ],
+            "p_boot_brier": 0.0,
+            "p_holm_auc": 0.234,
+            "p_holm_brier": 0.0
+          },
+          {
+            "pair": "M3 vs. M5",
+            "delta_w_auc": 0.0042,
+            "delta_w_auc_ci95": [
+              -0.017,
+              0.0252
+            ],
+            "p_boot_auc": 0.712,
+            "delta_w_brier": 0.0018,
+            "delta_w_brier_ci95": [
+              -0.0003,
+              0.0041
+            ],
+            "p_boot_brier": 0.094,
+            "p_holm_auc": 1.0,
+            "p_holm_brier": 0.376
+          },
+          {
+            "pair": "M3 vs. M5_ABL",
+            "delta_w_auc": 0.0171,
+            "delta_w_auc_ci95": [
+              0.0058,
+              0.0281
+            ],
+            "p_boot_auc": 0.002,
+            "delta_w_brier": -0.0008,
+            "delta_w_brier_ci95": [
+              -0.0013,
+              -0.0004
+            ],
+            "p_boot_brier": 0.0,
+            "p_holm_auc": 0.02,
+            "p_holm_brier": 0.0
+          },
+          {
+            "pair": "M5 vs. M5_ABL",
+            "delta_w_auc": 0.0129,
+            "delta_w_auc_ci95": [
+              -0.0079,
+              0.0353
+            ],
+            "p_boot_auc": 0.218,
+            "delta_w_brier": -0.0026,
+            "delta_w_brier_ci95": [
+              -0.0049,
+              -0.0006
+            ],
+            "p_boot_brier": 0.012,
+            "p_holm_auc": 1.0,
+            "p_holm_brier": 0.084
+          }
+        ]
+      }
+    }
+  },
+  "mnar_manski_sensitivity": {
+    "excl_breakdown": {
+      "total_excluded": 470,
+      "missing_or_implausible_m19": 456,
+      "missing_or_implausible_m14": 15,
+      "missing_or_outlier_q220a": 0,
+      "excl_rural_pct": 67.02,
+      "excl_with_valid_m14_count": 455,
+      "excl_with_valid_m14_cpn_inad_pct": 39.12
+    },
+    "manski_prevalence_bounds": {
+      "morbilidad_neonatal": {
+        "observed_inc_prev_pct": 22.31,
+        "excl_known_n": 14,
+        "excl_unknown_n": 456,
+        "manski_lower_pct": 21.72,
+        "manski_upper_pct": 24.31
+      },
+      "bajo_peso_nacer": {
+        "observed_inc_prev_pct": 6.8,
+        "excl_known_n": 14,
+        "excl_unknown_n": 456,
+        "manski_lower_pct": 6.62,
+        "manski_upper_pct": 9.21
+      },
+      "control_inadecuado": {
+        "observed_inc_prev_pct": 10.51,
+        "excl_known_n": 455,
+        "excl_unknown_n": 15,
+        "manski_lower_pct": 11.24,
+        "manski_upper_pct": 11.33
+      }
+    },
+    "mnar_test_auc_bounds": {
+      "task_a_m2": {
+        "n_test_inc": 3120,
+        "n_test_exc": 62,
+        "baseline_inc_w_auc": 0.6334,
+        "scenarios": {
+          "OR_1.0": {
+            "excl_mean_pred_prob_pct": 21.29,
+            "test_w_auc_mean": 0.6317,
+            "test_w_auc_mc95": [
+              0.6284,
+              0.6348
+            ],
+            "test_prev_mean_pct": 22.29
+          },
+          "OR_1.5": {
+            "excl_mean_pred_prob_pct": 28.83,
+            "test_w_auc_mean": 0.63,
+            "test_w_auc_mc95": [
+              0.6261,
+              0.6339
+            ],
+            "test_prev_mean_pct": 22.42
+          },
+          "OR_2.0": {
+            "excl_mean_pred_prob_pct": 35.05,
+            "test_w_auc_mean": 0.6285,
+            "test_w_auc_mc95": [
+              0.6245,
+              0.632
+            ],
+            "test_prev_mean_pct": 22.57
+          },
+          "OR_3.0": {
+            "excl_mean_pred_prob_pct": 44.69,
+            "test_w_auc_mean": 0.626,
+            "test_w_auc_mc95": [
+              0.6223,
+              0.6297
+            ],
+            "test_prev_mean_pct": 22.75
+          },
+          "manski_all_0": 0.6367,
+          "manski_all_1": 0.6125,
+          "manski_adversarial_auc": 0.611,
+          "manski_concordant_auc": 0.6378
+        }
+      },
+      "task_b_m5_xent": {
+        "n_test_inc": 3120,
+        "n_test_exc": 62,
+        "baseline_inc_w_auc": 0.5772,
+        "scenarios": {
+          "OR_1.0": {
+            "excl_mean_pred_prob_pct": 10.47,
+            "test_w_auc_mean": 0.5764,
+            "test_w_auc_mc95": [
+              0.5741,
+              0.5785
+            ],
+            "test_prev_mean_pct": 12.43
+          },
+          "OR_1.5": {
+            "excl_mean_pred_prob_pct": 14.91,
+            "test_w_auc_mean": 0.5769,
+            "test_w_auc_mc95": [
+              0.5744,
+              0.5793
+            ],
+            "test_prev_mean_pct": 12.51
+          },
+          "OR_2.0": {
+            "excl_mean_pred_prob_pct": 18.91,
+            "test_w_auc_mean": 0.5775,
+            "test_w_auc_mc95": [
+              0.5742,
+              0.5801
+            ],
+            "test_prev_mean_pct": 12.6
+          },
+          "OR_3.0": {
+            "excl_mean_pred_prob_pct": 25.86,
+            "test_w_auc_mean": 0.5782,
+            "test_w_auc_mc95": [
+              0.5752,
+              0.5814
+            ],
+            "test_prev_mean_pct": 12.73
+          },
+          "manski_all_0": 0.5749,
+          "manski_all_1": 0.5833,
+          "manski_adversarial_auc": 0.5679,
+          "manski_concordant_auc": 0.5901
+        }
+      }
+    }
+  },
+  "calib_and_v005_sensitivity": {
+    "unweighted_calib_cis": {
+      "task_a_25": {
+        "M1": {
+          "n": 3120,
+          "pos": 696,
+          "prev_pct": 22.31,
+          "thr": 0.24,
+          "roc_auc": 0.6109,
+          "pr_auc": 0.3449,
+          "brier": 0.1664,
+          "ece": 0.0191,
+          "w_auc": 0.6097,
+          "w_auc_ci95": [
+            0.5842,
+            0.6353
+          ],
+          "w_brier": 0.1698,
+          "w_brier_ci95": [
+            0.1613,
+            0.1787
+          ],
+          "slope_global": 1.2435,
+          "slope_global_ci95": [
+            1.0123,
+            1.5229
+          ],
+          "intercept_global": 0.2023,
+          "intercept_global_ci95": [
+            -0.0811,
+            0.5185
+          ],
+          "slope_rural": 0.8422,
+          "slope_rural_ci95": [
+            0.3211,
+            1.2792
+          ],
+          "slope_urban": 1.3088,
+          "slope_urban_ci95": [
+            1.023,
+            1.6299
+          ],
+          "tpr_rural": 0.2314,
+          "tpr_rural_ci95": [
+            0.1495,
+            0.3246
+          ],
+          "tpr_urban": 0.5791,
+          "tpr_urban_ci95": [
+            0.5373,
+            0.6176
+          ],
+          "dr": 0.3996,
+          "dr_ci95": [
+            0.2595,
+            0.5593
+          ],
+          "delta_sp": -0.3101,
+          "delta_sp_ci95": [
+            -0.3452,
+            -0.276
+          ],
+          "youden_metrics": {
+            "threshold": 0.24,
+            "tp": 361,
+            "fp": 939,
+            "tn": 1485,
+            "fn": 335,
+            "sens": 0.5187,
+            "spec": 0.6126,
+            "fpr": 0.3874,
+            "ppv": 0.2777,
+            "npv": 0.8159,
+            "f1": 0.3617,
+            "youden_j": 0.1313,
+            "alert_rate_pct": 41.67
+          }
+        },
+        "M2": {
+          "n": 3120,
+          "pos": 696,
+          "prev_pct": 22.31,
+          "thr": 0.255,
+          "roc_auc": 0.628,
+          "pr_auc": 0.3513,
+          "brier": 0.1656,
+          "ece": 0.022,
+          "w_auc": 0.6334,
+          "w_auc_ci95": [
+            0.6099,
+            0.6568
+          ],
+          "w_brier": 0.1686,
+          "w_brier_ci95": [
+            0.1602,
+            0.1779
+          ],
+          "slope_global": 1.3863,
+          "slope_global_ci95": [
+            1.1509,
+            1.6403
+          ],
+          "intercept_global": 0.3618,
+          "intercept_global_ci95": [
+            0.087,
+            0.6492
+          ],
+          "slope_rural": 1.0961,
+          "slope_rural_ci95": [
+            0.6434,
+            1.5698
+          ],
+          "slope_urban": 1.4382,
+          "slope_urban_ci95": [
+            1.1664,
+            1.7472
+          ],
+          "tpr_rural": 0.124,
+          "tpr_rural_ci95": [
+            0.0699,
+            0.1803
+          ],
+          "tpr_urban": 0.4957,
+          "tpr_urban_ci95": [
+            0.4554,
+            0.535
+          ],
+          "dr": 0.2501,
+          "dr_ci95": [
+            0.1424,
+            0.3649
+          ],
+          "delta_sp": -0.3056,
+          "delta_sp_ci95": [
+            -0.3335,
+            -0.2784
+          ],
+          "youden_metrics": {
+            "threshold": 0.255,
+            "tp": 300,
+            "fp": 641,
+            "tn": 1783,
+            "fn": 396,
+            "sens": 0.431,
+            "spec": 0.7356,
+            "fpr": 0.2644,
+            "ppv": 0.3188,
+            "npv": 0.8183,
+            "f1": 0.3665,
+            "youden_j": 0.1666,
+            "alert_rate_pct": 30.16
+          }
+        },
+        "M3": {
+          "n": 3120,
+          "pos": 696,
+          "prev_pct": 22.31,
+          "thr": 0.245,
+          "roc_auc": 0.6298,
+          "pr_auc": 0.3553,
+          "brier": 0.1651,
+          "ece": 0.0174,
+          "w_auc": 0.6364,
+          "w_auc_ci95": [
+            0.6127,
+            0.6606
+          ],
+          "w_brier": 0.1677,
+          "w_brier_ci95": [
+            0.1595,
+            0.1768
+          ],
+          "slope_global": 1.3685,
+          "slope_global_ci95": [
+            1.1483,
+            1.611
+          ],
+          "intercept_global": 0.3826,
+          "intercept_global_ci95": [
+            0.1183,
+            0.673
+          ],
+          "slope_rural": 1.1336,
+          "slope_rural_ci95": [
+            0.6988,
+            1.6045
+          ],
+          "slope_urban": 1.3709,
+          "slope_urban_ci95": [
+            1.1147,
+            1.6392
+          ],
+          "tpr_rural": 0.2149,
+          "tpr_rural_ci95": [
+            0.1408,
+            0.2818
+          ],
+          "tpr_urban": 0.5304,
+          "tpr_urban_ci95": [
+            0.4879,
+            0.568
+          ],
+          "dr": 0.4051,
+          "dr_ci95": [
+            0.2673,
+            0.5431
+          ],
+          "delta_sp": -0.2662,
+          "delta_sp_ci95": [
+            -0.3018,
+            -0.2314
+          ],
+          "youden_metrics": {
+            "threshold": 0.245,
+            "tp": 331,
+            "fp": 720,
+            "tn": 1704,
+            "fn": 365,
+            "sens": 0.4756,
+            "spec": 0.703,
+            "fpr": 0.297,
+            "ppv": 0.3149,
+            "npv": 0.8236,
+            "f1": 0.3789,
+            "youden_j": 0.1785,
+            "alert_rate_pct": 33.69
+          }
+        },
+        "M5": {
+          "n": 3120,
+          "pos": 696,
+          "prev_pct": 22.31,
+          "thr": 0.25,
+          "roc_auc": 0.6214,
+          "pr_auc": 0.3403,
+          "brier": 0.1661,
+          "ece": 0.0154,
+          "w_auc": 0.6246,
+          "w_auc_ci95": [
+            0.6019,
+            0.6483
+          ],
+          "w_brier": 0.1692,
+          "w_brier_ci95": [
+            0.1608,
+            0.1786
+          ],
+          "slope_global": 1.2931,
+          "slope_global_ci95": [
+            1.0628,
+            1.5494
+          ],
+          "intercept_global": 0.3068,
+          "intercept_global_ci95": [
+            0.0147,
+            0.6121
+          ],
+          "slope_rural": 1.1598,
+          "slope_rural_ci95": [
+            0.7249,
+            1.6413
+          ],
+          "slope_urban": 1.2487,
+          "slope_urban_ci95": [
+            0.9763,
+            1.5534
+          ],
+          "tpr_rural": 0.1983,
+          "tpr_rural_ci95": [
+            0.1288,
+            0.2661
+          ],
+          "tpr_urban": 0.4504,
+          "tpr_urban_ci95": [
+            0.4106,
+            0.4931
+          ],
+          "dr": 0.4403,
+          "dr_ci95": [
+            0.2826,
+            0.5946
+          ],
+          "delta_sp": -0.2058,
+          "delta_sp_ci95": [
+            -0.2416,
+            -0.1693
+          ],
+          "youden_metrics": {
+            "threshold": 0.25,
+            "tp": 283,
+            "fp": 628,
+            "tn": 1796,
+            "fn": 413,
+            "sens": 0.4066,
+            "spec": 0.7409,
+            "fpr": 0.2591,
+            "ppv": 0.3106,
+            "npv": 0.813,
+            "f1": 0.3522,
+            "youden_j": 0.1475,
+            "alert_rate_pct": 29.2
+          }
+        },
+        "M5_ABL": {
+          "n": 3120,
+          "pos": 696,
+          "prev_pct": 22.31,
+          "thr": 0.245,
+          "roc_auc": 0.6225,
+          "pr_auc": 0.3491,
+          "brier": 0.1657,
+          "ece": 0.0153,
+          "w_auc": 0.627,
+          "w_auc_ci95": [
+            0.6032,
+            0.6509
+          ],
+          "w_brier": 0.1689,
+          "w_brier_ci95": [
+            0.1604,
+            0.1783
+          ],
+          "slope_global": 1.351,
+          "slope_global_ci95": [
+            1.1025,
+            1.6228
+          ],
+          "intercept_global": 0.3786,
+          "intercept_global_ci95": [
+            0.0612,
+            0.7094
+          ],
+          "slope_rural": 1.1405,
+          "slope_rural_ci95": [
+            0.6699,
+            1.6548
+          ],
+          "slope_urban": 1.3244,
+          "slope_urban_ci95": [
+            1.0375,
+            1.6419
+          ],
+          "tpr_rural": 0.2149,
+          "tpr_rural_ci95": [
+            0.1429,
+            0.2888
+          ],
+          "tpr_urban": 0.4765,
+          "tpr_urban_ci95": [
+            0.4367,
+            0.5168
+          ],
+          "dr": 0.4509,
+          "dr_ci95": [
+            0.2932,
+            0.6158
+          ],
+          "delta_sp": -0.2359,
+          "delta_sp_ci95": [
+            -0.2695,
+            -0.1997
+          ],
+          "youden_metrics": {
+            "threshold": 0.245,
+            "tp": 300,
+            "fp": 649,
+            "tn": 1775,
+            "fn": 396,
+            "sens": 0.431,
+            "spec": 0.7323,
+            "fpr": 0.2677,
+            "ppv": 0.3161,
+            "npv": 0.8176,
+            "f1": 0.3647,
+            "youden_j": 0.1633,
+            "alert_rate_pct": 30.42
+          }
+        }
+      },
+      "task_b_xent_22": {
+        "M1": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.09,
+          "roc_auc": 0.5832,
+          "pr_auc": 0.1682,
+          "brier": 0.1083,
+          "ece": 0.0147,
+          "w_auc": 0.5672,
+          "w_auc_ci95": [
+            0.5318,
+            0.6003
+          ],
+          "w_brier": 0.1116,
+          "w_brier_ci95": [
+            0.1008,
+            0.1217
+          ],
+          "slope_global": 0.6908,
+          "slope_global_ci95": [
+            0.4227,
+            0.943
+          ],
+          "intercept_global": -0.5088,
+          "intercept_global_ci95": [
+            -1.091,
+            0.0176
+          ],
+          "slope_rural": 0.9691,
+          "slope_rural_ci95": [
+            0.3966,
+            1.4916
+          ],
+          "slope_urban": 0.6776,
+          "slope_urban_ci95": [
+            0.3644,
+            0.9719
+          ],
+          "tpr_rural": 0.5957,
+          "tpr_rural_ci95": [
+            0.4891,
+            0.6852
+          ],
+          "tpr_urban": 0.7627,
+          "tpr_urban_ci95": [
+            0.7147,
+            0.8065
+          ],
+          "dr": 0.7811,
+          "dr_ci95": [
+            0.6365,
+            0.9174
+          ],
+          "delta_sp": -0.2136,
+          "delta_sp_ci95": [
+            -0.27,
+            -0.1587
+          ],
+          "youden_metrics": {
+            "threshold": 0.09,
+            "tp": 281,
+            "fp": 1727,
+            "tn": 1004,
+            "fn": 108,
+            "sens": 0.7224,
+            "spec": 0.3676,
+            "fpr": 0.6324,
+            "ppv": 0.1399,
+            "npv": 0.9029,
+            "f1": 0.2345,
+            "youden_j": 0.09,
+            "alert_rate_pct": 64.36
+          }
+        },
+        "M2": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.095,
+          "roc_auc": 0.5849,
+          "pr_auc": 0.1736,
+          "brier": 0.1083,
+          "ece": 0.0153,
+          "w_auc": 0.5715,
+          "w_auc_ci95": [
+            0.5373,
+            0.6058
+          ],
+          "w_brier": 0.1114,
+          "w_brier_ci95": [
+            0.1008,
+            0.1212
+          ],
+          "slope_global": 0.6835,
+          "slope_global_ci95": [
+            0.4336,
+            0.9182
+          ],
+          "intercept_global": -0.4978,
+          "intercept_global_ci95": [
+            -1.0632,
+            0.0007
+          ],
+          "slope_rural": 0.5822,
+          "slope_rural_ci95": [
+            0.0149,
+            1.0764
+          ],
+          "slope_urban": 0.7182,
+          "slope_urban_ci95": [
+            0.4318,
+            0.9955
+          ],
+          "tpr_rural": 0.617,
+          "tpr_rural_ci95": [
+            0.4888,
+            0.7273
+          ],
+          "tpr_urban": 0.6678,
+          "tpr_urban_ci95": [
+            0.6137,
+            0.7203
+          ],
+          "dr": 0.924,
+          "dr_ci95": [
+            0.7266,
+            1.1037
+          ],
+          "delta_sp": 0.0359,
+          "delta_sp_ci95": [
+            -0.0181,
+            0.0917
+          ],
+          "youden_metrics": {
+            "threshold": 0.095,
+            "tp": 255,
+            "fp": 1387,
+            "tn": 1344,
+            "fn": 134,
+            "sens": 0.6555,
+            "spec": 0.4921,
+            "fpr": 0.5079,
+            "ppv": 0.1553,
+            "npv": 0.9093,
+            "f1": 0.2511,
+            "youden_j": 0.1477,
+            "alert_rate_pct": 52.63
+          }
+        },
+        "M3": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.1,
+          "roc_auc": 0.5974,
+          "pr_auc": 0.1748,
+          "brier": 0.108,
+          "ece": 0.0152,
+          "w_auc": 0.5821,
+          "w_auc_ci95": [
+            0.5475,
+            0.6142
+          ],
+          "w_brier": 0.1112,
+          "w_brier_ci95": [
+            0.1007,
+            0.1211
+          ],
+          "slope_global": 0.8355,
+          "slope_global_ci95": [
+            0.5566,
+            1.0858
+          ],
+          "intercept_global": -0.1869,
+          "intercept_global_ci95": [
+            -0.804,
+            0.3292
+          ],
+          "slope_rural": 1.005,
+          "slope_rural_ci95": [
+            0.4054,
+            1.5681
+          ],
+          "slope_urban": 0.7922,
+          "slope_urban_ci95": [
+            0.4838,
+            1.0918
+          ],
+          "tpr_rural": 0.6809,
+          "tpr_rural_ci95": [
+            0.5713,
+            0.7805
+          ],
+          "tpr_urban": 0.6237,
+          "tpr_urban_ci95": [
+            0.5684,
+            0.6749
+          ],
+          "dr": 1.0916,
+          "dr_ci95": [
+            0.8926,
+            1.2766
+          ],
+          "delta_sp": 0.0092,
+          "delta_sp_ci95": [
+            -0.0451,
+            0.068
+          ],
+          "youden_metrics": {
+            "threshold": 0.1,
+            "tp": 248,
+            "fp": 1271,
+            "tn": 1460,
+            "fn": 141,
+            "sens": 0.6375,
+            "spec": 0.5346,
+            "fpr": 0.4654,
+            "ppv": 0.1633,
+            "npv": 0.9119,
+            "f1": 0.26,
+            "youden_j": 0.1721,
+            "alert_rate_pct": 48.69
+          }
+        },
+        "M5": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.09,
+          "roc_auc": 0.5975,
+          "pr_auc": 0.177,
+          "brier": 0.1081,
+          "ece": 0.0239,
+          "w_auc": 0.5772,
+          "w_auc_ci95": [
+            0.5428,
+            0.612
+          ],
+          "w_brier": 0.1115,
+          "w_brier_ci95": [
+            0.1007,
+            0.1216
+          ],
+          "slope_global": 0.8694,
+          "slope_global_ci95": [
+            0.604,
+            1.1227
+          ],
+          "intercept_global": -0.0473,
+          "intercept_global_ci95": [
+            -0.6276,
+            0.508
+          ],
+          "slope_rural": 0.878,
+          "slope_rural_ci95": [
+            0.2488,
+            1.4706
+          ],
+          "slope_urban": 0.8692,
+          "slope_urban_ci95": [
+            0.5783,
+            1.1519
+          ],
+          "tpr_rural": 0.5851,
+          "tpr_rural_ci95": [
+            0.4526,
+            0.6957
+          ],
+          "tpr_urban": 0.6678,
+          "tpr_urban_ci95": [
+            0.6158,
+            0.7148
+          ],
+          "dr": 0.8762,
+          "dr_ci95": [
+            0.6841,
+            1.0539
+          ],
+          "delta_sp": 0.0016,
+          "delta_sp_ci95": [
+            -0.0552,
+            0.0561
+          ],
+          "youden_metrics": {
+            "threshold": 0.09,
+            "tp": 252,
+            "fp": 1370,
+            "tn": 1361,
+            "fn": 137,
+            "sens": 0.6478,
+            "spec": 0.4984,
+            "fpr": 0.5016,
+            "ppv": 0.1554,
+            "npv": 0.9085,
+            "f1": 0.2506,
+            "youden_j": 0.1462,
+            "alert_rate_pct": 51.99
+          }
+        },
+        "M5_ABL": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.095,
+          "roc_auc": 0.5968,
+          "pr_auc": 0.1779,
+          "brier": 0.108,
+          "ece": 0.0202,
+          "w_auc": 0.5781,
+          "w_auc_ci95": [
+            0.5455,
+            0.6118
+          ],
+          "w_brier": 0.1112,
+          "w_brier_ci95": [
+            0.1006,
+            0.1212
+          ],
+          "slope_global": 0.8972,
+          "slope_global_ci95": [
+            0.6186,
+            1.154
+          ],
+          "intercept_global": -0.0133,
+          "intercept_global_ci95": [
+            -0.6315,
+            0.5145
+          ],
+          "slope_rural": 0.9532,
+          "slope_rural_ci95": [
+            0.3074,
+            1.5721
+          ],
+          "slope_urban": 0.8875,
+          "slope_urban_ci95": [
+            0.5889,
+            1.1885
+          ],
+          "tpr_rural": 0.5957,
+          "tpr_rural_ci95": [
+            0.4719,
+            0.6981
+          ],
+          "tpr_urban": 0.6339,
+          "tpr_urban_ci95": [
+            0.5802,
+            0.6883
+          ],
+          "dr": 0.9398,
+          "dr_ci95": [
+            0.7418,
+            1.1232
+          ],
+          "delta_sp": 0.0114,
+          "delta_sp_ci95": [
+            -0.0447,
+            0.0684
+          ],
+          "youden_metrics": {
+            "threshold": 0.095,
+            "tp": 243,
+            "fp": 1326,
+            "tn": 1405,
+            "fn": 146,
+            "sens": 0.6247,
+            "spec": 0.5145,
+            "fpr": 0.4855,
+            "ppv": 0.1549,
+            "npv": 0.9059,
+            "f1": 0.2482,
+            "youden_j": 0.1391,
+            "alert_rate_pct": 50.29
+          }
+        }
+      },
+      "task_b_t1_25": {
+        "M1": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.085,
+          "roc_auc": 0.6077,
+          "pr_auc": 0.1788,
+          "brier": 0.1076,
+          "ece": 0.0172,
+          "w_auc": 0.5961,
+          "w_auc_ci95": [
+            0.5612,
+            0.6287
+          ],
+          "w_brier": 0.1109,
+          "w_brier_ci95": [
+            0.1003,
+            0.1208
+          ],
+          "slope_global": 0.802,
+          "slope_global_ci95": [
+            0.5599,
+            1.0389
+          ],
+          "intercept_global": -0.2878,
+          "intercept_global_ci95": [
+            -0.7999,
+            0.2037
+          ],
+          "slope_rural": 1.0884,
+          "slope_rural_ci95": [
+            0.5383,
+            1.5618
+          ],
+          "slope_urban": 0.7787,
+          "slope_urban_ci95": [
+            0.4756,
+            1.0446
+          ],
+          "tpr_rural": 0.766,
+          "tpr_rural_ci95": [
+            0.6808,
+            0.8353
+          ],
+          "tpr_urban": 0.8102,
+          "tpr_urban_ci95": [
+            0.7637,
+            0.8514
+          ],
+          "dr": 0.9454,
+          "dr_ci95": [
+            0.8295,
+            1.05
+          ],
+          "delta_sp": -0.1514,
+          "delta_sp_ci95": [
+            -0.2004,
+            -0.0989
+          ],
+          "youden_metrics": {
+            "threshold": 0.085,
+            "tp": 311,
+            "fp": 1816,
+            "tn": 915,
+            "fn": 78,
+            "sens": 0.7995,
+            "spec": 0.335,
+            "fpr": 0.665,
+            "ppv": 0.1462,
+            "npv": 0.9215,
+            "f1": 0.2472,
+            "youden_j": 0.1345,
+            "alert_rate_pct": 68.17
+          }
+        },
+        "M2": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.11,
+          "roc_auc": 0.6056,
+          "pr_auc": 0.1799,
+          "brier": 0.1077,
+          "ece": 0.0198,
+          "w_auc": 0.5925,
+          "w_auc_ci95": [
+            0.5582,
+            0.6252
+          ],
+          "w_brier": 0.1108,
+          "w_brier_ci95": [
+            0.1003,
+            0.1207
+          ],
+          "slope_global": 0.7864,
+          "slope_global_ci95": [
+            0.5448,
+            1.0084
+          ],
+          "intercept_global": -0.2842,
+          "intercept_global_ci95": [
+            -0.8139,
+            0.1904
+          ],
+          "slope_rural": 0.7293,
+          "slope_rural_ci95": [
+            0.2349,
+            1.1744
+          ],
+          "slope_urban": 0.8112,
+          "slope_urban_ci95": [
+            0.5273,
+            1.0655
+          ],
+          "tpr_rural": 0.4362,
+          "tpr_rural_ci95": [
+            0.3333,
+            0.5302
+          ],
+          "tpr_urban": 0.5458,
+          "tpr_urban_ci95": [
+            0.4879,
+            0.6
+          ],
+          "dr": 0.7992,
+          "dr_ci95": [
+            0.6027,
+            1.0033
+          ],
+          "delta_sp": -0.0665,
+          "delta_sp_ci95": [
+            -0.1161,
+            -0.0146
+          ],
+          "youden_metrics": {
+            "threshold": 0.11,
+            "tp": 202,
+            "fp": 1039,
+            "tn": 1692,
+            "fn": 187,
+            "sens": 0.5193,
+            "spec": 0.6196,
+            "fpr": 0.3804,
+            "ppv": 0.1628,
+            "npv": 0.9005,
+            "f1": 0.2479,
+            "youden_j": 0.1388,
+            "alert_rate_pct": 39.78
+          }
+        },
+        "M3": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.12,
+          "roc_auc": 0.612,
+          "pr_auc": 0.1779,
+          "brier": 0.1076,
+          "ece": 0.0162,
+          "w_auc": 0.5977,
+          "w_auc_ci95": [
+            0.5651,
+            0.6306
+          ],
+          "w_brier": 0.1108,
+          "w_brier_ci95": [
+            0.1003,
+            0.1206
+          ],
+          "slope_global": 0.8607,
+          "slope_global_ci95": [
+            0.6013,
+            1.0995
+          ],
+          "intercept_global": -0.1378,
+          "intercept_global_ci95": [
+            -0.6925,
+            0.3601
+          ],
+          "slope_rural": 0.9458,
+          "slope_rural_ci95": [
+            0.4104,
+            1.482
+          ],
+          "slope_urban": 0.8446,
+          "slope_urban_ci95": [
+            0.5651,
+            1.1174
+          ],
+          "tpr_rural": 0.4255,
+          "tpr_rural_ci95": [
+            0.3258,
+            0.5218
+          ],
+          "tpr_urban": 0.461,
+          "tpr_urban_ci95": [
+            0.4043,
+            0.5142
+          ],
+          "dr": 0.923,
+          "dr_ci95": [
+            0.6982,
+            1.1832
+          ],
+          "delta_sp": -0.0493,
+          "delta_sp_ci95": [
+            -0.0983,
+            -0.0015
+          ],
+          "youden_metrics": {
+            "threshold": 0.12,
+            "tp": 176,
+            "fp": 884,
+            "tn": 1847,
+            "fn": 213,
+            "sens": 0.4524,
+            "spec": 0.6763,
+            "fpr": 0.3237,
+            "ppv": 0.166,
+            "npv": 0.8966,
+            "f1": 0.2429,
+            "youden_j": 0.1288,
+            "alert_rate_pct": 33.97
+          }
+        },
+        "M5": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.09,
+          "roc_auc": 0.6515,
+          "pr_auc": 0.2626,
+          "brier": 0.1035,
+          "ece": 0.0238,
+          "w_auc": 0.632,
+          "w_auc_ci95": [
+            0.5929,
+            0.6678
+          ],
+          "w_brier": 0.1075,
+          "w_brier_ci95": [
+            0.097,
+            0.1173
+          ],
+          "slope_global": 0.8565,
+          "slope_global_ci95": [
+            0.6955,
+            1.0116
+          ],
+          "intercept_global": -0.0449,
+          "intercept_global_ci95": [
+            -0.4101,
+            0.3138
+          ],
+          "slope_rural": 0.9661,
+          "slope_rural_ci95": [
+            0.605,
+            1.3431
+          ],
+          "slope_urban": 0.8176,
+          "slope_urban_ci95": [
+            0.6407,
+            0.989
+          ],
+          "tpr_rural": 0.6064,
+          "tpr_rural_ci95": [
+            0.5059,
+            0.6931
+          ],
+          "tpr_urban": 0.6068,
+          "tpr_urban_ci95": [
+            0.5489,
+            0.66
+          ],
+          "dr": 0.9993,
+          "dr_ci95": [
+            0.8295,
+            1.1893
+          ],
+          "delta_sp": -0.0162,
+          "delta_sp_ci95": [
+            -0.069,
+            0.0367
+          ],
+          "youden_metrics": {
+            "threshold": 0.09,
+            "tp": 236,
+            "fp": 1004,
+            "tn": 1727,
+            "fn": 153,
+            "sens": 0.6067,
+            "spec": 0.6324,
+            "fpr": 0.3676,
+            "ppv": 0.1903,
+            "npv": 0.9186,
+            "f1": 0.2897,
+            "youden_j": 0.2391,
+            "alert_rate_pct": 39.74
+          }
+        },
+        "M5_ABL": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.105,
+          "roc_auc": 0.6089,
+          "pr_auc": 0.1861,
+          "brier": 0.1076,
+          "ece": 0.0208,
+          "w_auc": 0.5927,
+          "w_auc_ci95": [
+            0.5586,
+            0.6261
+          ],
+          "w_brier": 0.1109,
+          "w_brier_ci95": [
+            0.1001,
+            0.1208
+          ],
+          "slope_global": 0.8448,
+          "slope_global_ci95": [
+            0.5965,
+            1.0881
+          ],
+          "intercept_global": -0.1148,
+          "intercept_global_ci95": [
+            -0.6604,
+            0.4137
+          ],
+          "slope_rural": 0.6663,
+          "slope_rural_ci95": [
+            0.1114,
+            1.1947
+          ],
+          "slope_urban": 0.8947,
+          "slope_urban_ci95": [
+            0.6326,
+            1.1598
+          ],
+          "tpr_rural": 0.5426,
+          "tpr_rural_ci95": [
+            0.4382,
+            0.6449
+          ],
+          "tpr_urban": 0.522,
+          "tpr_urban_ci95": [
+            0.4646,
+            0.5765
+          ],
+          "dr": 1.0393,
+          "dr_ci95": [
+            0.8344,
+            1.2677
+          ],
+          "delta_sp": 0.0064,
+          "delta_sp_ci95": [
+            -0.0436,
+            0.0591
+          ],
+          "youden_metrics": {
+            "threshold": 0.105,
+            "tp": 205,
+            "fp": 998,
+            "tn": 1733,
+            "fn": 184,
+            "sens": 0.527,
+            "spec": 0.6346,
+            "fpr": 0.3654,
+            "ppv": 0.1704,
+            "npv": 0.904,
+            "f1": 0.2575,
+            "youden_j": 0.1616,
+            "alert_rate_pct": 38.56
+          }
+        }
+      }
+    },
+    "area_stratified_recalibration": {
+      "task_a_25_M2": {
+        "ece_global_pre": 0.022,
+        "ece_global_post": 0.0189,
+        "ece_rural_pre": 0.0345,
+        "ece_rural_post": 0.0148,
+        "ece_urban_pre": 0.0196,
+        "ece_urban_post": 0.0267,
+        "ece_puno_pre": 0.0489,
+        "ece_puno_post": 0.0203,
+        "slope_rural_pre": 1.0961,
+        "slope_rural_post": 0.7876,
+        "slope_urban_pre": 1.4382,
+        "slope_urban_post": 1.3142,
+        "w_brier_pre": 0.1686,
+        "w_brier_post": 0.1683
+      },
+      "task_a_25_M3": {
+        "ece_global_pre": 0.0174,
+        "ece_global_post": 0.0149,
+        "ece_rural_pre": 0.0362,
+        "ece_rural_post": 0.0082,
+        "ece_urban_pre": 0.0202,
+        "ece_urban_post": 0.0214,
+        "ece_puno_pre": 0.0423,
+        "ece_puno_post": 0.0309,
+        "slope_rural_pre": 1.1336,
+        "slope_rural_post": 1.0128,
+        "slope_urban_pre": 1.3709,
+        "slope_urban_post": 1.4653,
+        "w_brier_pre": 0.1677,
+        "w_brier_post": 0.1678
+      },
+      "task_b_xent_22_M3": {
+        "ece_global_pre": 0.0152,
+        "ece_global_post": 0.0213,
+        "ece_rural_pre": 0.021,
+        "ece_rural_post": 0.0304,
+        "ece_urban_pre": 0.0135,
+        "ece_urban_post": 0.0186,
+        "ece_puno_pre": 0.0206,
+        "ece_puno_post": 0.04,
+        "slope_rural_pre": 1.005,
+        "slope_rural_post": 0.7544,
+        "slope_urban_pre": 0.7922,
+        "slope_urban_post": 0.762,
+        "w_brier_pre": 0.1112,
+        "w_brier_post": 0.1115
+      },
+      "task_b_xent_22_M5": {
+        "ece_global_pre": 0.0239,
+        "ece_global_post": 0.0259,
+        "ece_rural_pre": 0.0279,
+        "ece_rural_post": 0.0344,
+        "ece_urban_pre": 0.0226,
+        "ece_urban_post": 0.0233,
+        "ece_puno_pre": 0.0366,
+        "ece_puno_post": 0.0498,
+        "slope_rural_pre": 0.878,
+        "slope_rural_post": 0.6899,
+        "slope_urban_pre": 0.8692,
+        "slope_urban_post": 0.8321,
+        "w_brier_pre": 0.1115,
+        "w_brier_post": 0.1117
+      }
+    },
+    "v005_weighted_training": {
+      "task_a_25": {
+        "M1": {
+          "n": 3120,
+          "pos": 696,
+          "prev_pct": 22.31,
+          "thr": 0.25,
+          "roc_auc": 0.618,
+          "pr_auc": 0.3467,
+          "brier": 0.1661,
+          "ece": 0.0184,
+          "w_auc": 0.6168,
+          "w_auc_ci95": [
+            0.5912,
+            0.6413
+          ],
+          "w_brier": 0.1695,
+          "w_brier_ci95": [
+            0.1609,
+            0.1785
+          ],
+          "slope_global": 1.2555,
+          "slope_global_ci95": [
+            1.0274,
+            1.5226
+          ],
+          "intercept_global": 0.2015,
+          "intercept_global_ci95": [
+            -0.0664,
+            0.4843
+          ],
+          "slope_rural": 0.8409,
+          "slope_rural_ci95": [
+            0.3046,
+            1.2871
+          ],
+          "slope_urban": 1.323,
+          "slope_urban_ci95": [
+            1.052,
+            1.6259
+          ],
+          "tpr_rural": 0.2066,
+          "tpr_rural_ci95": [
+            0.1261,
+            0.2917
+          ],
+          "tpr_urban": 0.5461,
+          "tpr_urban_ci95": [
+            0.5049,
+            0.5855
+          ],
+          "dr": 0.3783,
+          "dr_ci95": [
+            0.2306,
+            0.5351
+          ],
+          "delta_sp": -0.2756,
+          "delta_sp_ci95": [
+            -0.3086,
+            -0.243
+          ],
+          "youden_metrics": {
+            "threshold": 0.25,
+            "tp": 339,
+            "fp": 781,
+            "tn": 1643,
+            "fn": 357,
+            "sens": 0.4871,
+            "spec": 0.6778,
+            "fpr": 0.3222,
+            "ppv": 0.3027,
+            "npv": 0.8215,
+            "f1": 0.3733,
+            "youden_j": 0.1649,
+            "alert_rate_pct": 35.9
+          },
+          "delta_w_auc_vs_unweighted": -0.0071,
+          "delta_w_auc_ci95_vs_unweighted": [
+            -0.0158,
+            0.0015
+          ],
+          "p_boot_auc_vs_unweighted": 0.106,
+          "delta_w_brier_vs_unweighted": 0.0003,
+          "p_boot_brier_vs_unweighted": 0.332
+        },
+        "M2": {
+          "n": 3120,
+          "pos": 696,
+          "prev_pct": 22.31,
+          "thr": 0.23,
+          "roc_auc": 0.6274,
+          "pr_auc": 0.3465,
+          "brier": 0.1656,
+          "ece": 0.0163,
+          "w_auc": 0.627,
+          "w_auc_ci95": [
+            0.6039,
+            0.6511
+          ],
+          "w_brier": 0.1688,
+          "w_brier_ci95": [
+            0.1605,
+            0.1778
+          ],
+          "slope_global": 1.2177,
+          "slope_global_ci95": [
+            1.0298,
+            1.4541
+          ],
+          "intercept_global": 0.1589,
+          "intercept_global_ci95": [
+            -0.0704,
+            0.4361
+          ],
+          "slope_rural": 0.9967,
+          "slope_rural_ci95": [
+            0.6232,
+            1.3962
+          ],
+          "slope_urban": 1.2785,
+          "slope_urban_ci95": [
+            1.0351,
+            1.5584
+          ],
+          "tpr_rural": 0.1488,
+          "tpr_rural_ci95": [
+            0.0917,
+            0.2066
+          ],
+          "tpr_urban": 0.7252,
+          "tpr_urban_ci95": [
+            0.6864,
+            0.764
+          ],
+          "dr": 0.2051,
+          "dr_ci95": [
+            0.1277,
+            0.2873
+          ],
+          "delta_sp": -0.4712,
+          "delta_sp_ci95": [
+            -0.5008,
+            -0.4399
+          ],
+          "youden_metrics": {
+            "threshold": 0.23,
+            "tp": 435,
+            "fp": 1058,
+            "tn": 1366,
+            "fn": 261,
+            "sens": 0.625,
+            "spec": 0.5635,
+            "fpr": 0.4365,
+            "ppv": 0.2914,
+            "npv": 0.8396,
+            "f1": 0.3974,
+            "youden_j": 0.1885,
+            "alert_rate_pct": 47.85
+          },
+          "delta_w_auc_vs_unweighted": 0.0064,
+          "delta_w_auc_ci95_vs_unweighted": [
+            -0.0051,
+            0.0183
+          ],
+          "p_boot_auc_vs_unweighted": 0.276,
+          "delta_w_brier_vs_unweighted": -0.0002,
+          "p_boot_brier_vs_unweighted": 0.678
+        },
+        "M3": {
+          "n": 3120,
+          "pos": 696,
+          "prev_pct": 22.31,
+          "thr": 0.26,
+          "roc_auc": 0.6273,
+          "pr_auc": 0.3451,
+          "brier": 0.1655,
+          "ece": 0.0161,
+          "w_auc": 0.6298,
+          "w_auc_ci95": [
+            0.6058,
+            0.6549
+          ],
+          "w_brier": 0.1684,
+          "w_brier_ci95": [
+            0.16,
+            0.1776
+          ],
+          "slope_global": 1.212,
+          "slope_global_ci95": [
+            1.0208,
+            1.4464
+          ],
+          "intercept_global": 0.1638,
+          "intercept_global_ci95": [
+            -0.0709,
+            0.4238
+          ],
+          "slope_rural": 1.0674,
+          "slope_rural_ci95": [
+            0.6343,
+            1.4811
+          ],
+          "slope_urban": 1.2071,
+          "slope_urban_ci95": [
+            0.9834,
+            1.4778
+          ],
+          "tpr_rural": 0.0909,
+          "tpr_rural_ci95": [
+            0.0438,
+            0.1391
+          ],
+          "tpr_urban": 0.4452,
+          "tpr_urban_ci95": [
+            0.4048,
+            0.4871
+          ],
+          "dr": 0.2042,
+          "dr_ci95": [
+            0.0966,
+            0.3178
+          ],
+          "delta_sp": -0.2684,
+          "delta_sp_ci95": [
+            -0.2935,
+            -0.2443
+          ],
+          "youden_metrics": {
+            "threshold": 0.26,
+            "tp": 267,
+            "fp": 577,
+            "tn": 1847,
+            "fn": 429,
+            "sens": 0.3836,
+            "spec": 0.762,
+            "fpr": 0.238,
+            "ppv": 0.3164,
+            "npv": 0.8115,
+            "f1": 0.3468,
+            "youden_j": 0.1456,
+            "alert_rate_pct": 27.05
+          },
+          "delta_w_auc_vs_unweighted": 0.0066,
+          "delta_w_auc_ci95_vs_unweighted": [
+            -0.0065,
+            0.019
+          ],
+          "p_boot_auc_vs_unweighted": 0.29,
+          "delta_w_brier_vs_unweighted": -0.0007,
+          "p_boot_brier_vs_unweighted": 0.236
+        },
+        "M5": {
+          "n": 3120,
+          "pos": 696,
+          "prev_pct": 22.31,
+          "thr": 0.255,
+          "roc_auc": 0.616,
+          "pr_auc": 0.3374,
+          "brier": 0.1663,
+          "ece": 0.0146,
+          "w_auc": 0.6153,
+          "w_auc_ci95": [
+            0.5916,
+            0.6411
+          ],
+          "w_brier": 0.1695,
+          "w_brier_ci95": [
+            0.161,
+            0.179
+          ],
+          "slope_global": 1.1805,
+          "slope_global_ci95": [
+            0.9785,
+            1.4241
+          ],
+          "intercept_global": 0.1286,
+          "intercept_global_ci95": [
+            -0.1132,
+            0.4224
+          ],
+          "slope_rural": 1.1993,
+          "slope_rural_ci95": [
+            0.7343,
+            1.7352
+          ],
+          "slope_urban": 1.1129,
+          "slope_urban_ci95": [
+            0.8776,
+            1.3889
+          ],
+          "tpr_rural": 0.0744,
+          "tpr_rural_ci95": [
+            0.0331,
+            0.1206
+          ],
+          "tpr_urban": 0.447,
+          "tpr_urban_ci95": [
+            0.4055,
+            0.4871
+          ],
+          "dr": 0.1664,
+          "dr_ci95": [
+            0.0735,
+            0.2774
+          ],
+          "delta_sp": -0.2797,
+          "delta_sp_ci95": [
+            -0.3036,
+            -0.2553
+          ],
+          "youden_metrics": {
+            "threshold": 0.255,
+            "tp": 266,
+            "fp": 554,
+            "tn": 1870,
+            "fn": 430,
+            "sens": 0.3822,
+            "spec": 0.7715,
+            "fpr": 0.2285,
+            "ppv": 0.3244,
+            "npv": 0.813,
+            "f1": 0.3509,
+            "youden_j": 0.1536,
+            "alert_rate_pct": 26.28
+          },
+          "delta_w_auc_vs_unweighted": 0.0093,
+          "delta_w_auc_ci95_vs_unweighted": [
+            -0.0072,
+            0.0245
+          ],
+          "p_boot_auc_vs_unweighted": 0.3,
+          "delta_w_brier_vs_unweighted": -0.0003,
+          "p_boot_brier_vs_unweighted": 0.72
+        },
+        "M5_ABL": {
+          "n": 3120,
+          "pos": 696,
+          "prev_pct": 22.31,
+          "thr": 0.24,
+          "roc_auc": 0.6129,
+          "pr_auc": 0.3401,
+          "brier": 0.1663,
+          "ece": 0.0158,
+          "w_auc": 0.6128,
+          "w_auc_ci95": [
+            0.5879,
+            0.6391
+          ],
+          "w_brier": 0.1695,
+          "w_brier_ci95": [
+            0.1608,
+            0.1788
+          ],
+          "slope_global": 1.1745,
+          "slope_global_ci95": [
+            0.967,
+            1.4217
+          ],
+          "intercept_global": 0.1207,
+          "intercept_global_ci95": [
+            -0.1409,
+            0.4077
+          ],
+          "slope_rural": 1.1108,
+          "slope_rural_ci95": [
+            0.6358,
+            1.6181
+          ],
+          "slope_urban": 1.1193,
+          "slope_urban_ci95": [
+            0.8835,
+            1.4048
+          ],
+          "tpr_rural": 0.1405,
+          "tpr_rural_ci95": [
+            0.0826,
+            0.2037
+          ],
+          "tpr_urban": 0.5478,
+          "tpr_urban_ci95": [
+            0.5066,
+            0.5905
+          ],
+          "dr": 0.2565,
+          "dr_ci95": [
+            0.1479,
+            0.3763
+          ],
+          "delta_sp": -0.3506,
+          "delta_sp_ci95": [
+            -0.3804,
+            -0.3189
+          ],
+          "youden_metrics": {
+            "threshold": 0.24,
+            "tp": 332,
+            "fp": 780,
+            "tn": 1644,
+            "fn": 364,
+            "sens": 0.477,
+            "spec": 0.6782,
+            "fpr": 0.3218,
+            "ppv": 0.2986,
+            "npv": 0.8187,
+            "f1": 0.3673,
+            "youden_j": 0.1552,
+            "alert_rate_pct": 35.64
+          },
+          "delta_w_auc_vs_unweighted": 0.0143,
+          "delta_w_auc_ci95_vs_unweighted": [
+            -0.0025,
+            0.0309
+          ],
+          "p_boot_auc_vs_unweighted": 0.112,
+          "delta_w_brier_vs_unweighted": -0.0006,
+          "p_boot_brier_vs_unweighted": 0.432
+        }
+      },
+      "task_b_xent_22": {
+        "M1": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.105,
+          "roc_auc": 0.5737,
+          "pr_auc": 0.162,
+          "brier": 0.1084,
+          "ece": 0.005,
+          "w_auc": 0.5621,
+          "w_auc_ci95": [
+            0.5305,
+            0.5931
+          ],
+          "w_brier": 0.1114,
+          "w_brier_ci95": [
+            0.1009,
+            0.1212
+          ],
+          "slope_global": 0.753,
+          "slope_global_ci95": [
+            0.4257,
+            1.0561
+          ],
+          "intercept_global": -0.4373,
+          "intercept_global_ci95": [
+            -1.0956,
+            0.1864
+          ],
+          "slope_rural": 1.004,
+          "slope_rural_ci95": [
+            0.2842,
+            1.6559
+          ],
+          "slope_urban": 0.7647,
+          "slope_urban_ci95": [
+            0.3843,
+            1.1047
+          ],
+          "tpr_rural": 0.4255,
+          "tpr_rural_ci95": [
+            0.3132,
+            0.5306
+          ],
+          "tpr_urban": 0.7593,
+          "tpr_urban_ci95": [
+            0.7112,
+            0.8049
+          ],
+          "dr": 0.5604,
+          "dr_ci95": [
+            0.4071,
+            0.7034
+          ],
+          "delta_sp": -0.3017,
+          "delta_sp_ci95": [
+            -0.3561,
+            -0.2445
+          ],
+          "youden_metrics": {
+            "threshold": 0.105,
+            "tp": 264,
+            "fp": 1572,
+            "tn": 1159,
+            "fn": 125,
+            "sens": 0.6787,
+            "spec": 0.4244,
+            "fpr": 0.5756,
+            "ppv": 0.1438,
+            "npv": 0.9026,
+            "f1": 0.2373,
+            "youden_j": 0.103,
+            "alert_rate_pct": 58.85
+          },
+          "delta_w_auc_vs_unweighted": 0.0051,
+          "delta_w_auc_ci95_vs_unweighted": [
+            -0.0049,
+            0.0159
+          ],
+          "p_boot_auc_vs_unweighted": 0.35,
+          "delta_w_brier_vs_unweighted": 0.0002,
+          "p_boot_brier_vs_unweighted": 0.288
+        },
+        "M2": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.1,
+          "roc_auc": 0.5722,
+          "pr_auc": 0.1625,
+          "brier": 0.1092,
+          "ece": 0.0137,
+          "w_auc": 0.5566,
+          "w_auc_ci95": [
+            0.5229,
+            0.5906
+          ],
+          "w_brier": 0.1122,
+          "w_brier_ci95": [
+            0.1017,
+            0.1218
+          ],
+          "slope_global": 0.5213,
+          "slope_global_ci95": [
+            0.2881,
+            0.7376
+          ],
+          "intercept_global": -0.9249,
+          "intercept_global_ci95": [
+            -1.3973,
+            -0.4958
+          ],
+          "slope_rural": 0.4944,
+          "slope_rural_ci95": [
+            -0.0981,
+            0.9909
+          ],
+          "slope_urban": 0.5395,
+          "slope_urban_ci95": [
+            0.2766,
+            0.7868
+          ],
+          "tpr_rural": 0.6383,
+          "tpr_rural_ci95": [
+            0.5222,
+            0.7396
+          ],
+          "tpr_urban": 0.7085,
+          "tpr_urban_ci95": [
+            0.6556,
+            0.7569
+          ],
+          "dr": 0.9009,
+          "dr_ci95": [
+            0.7337,
+            1.0702
+          ],
+          "delta_sp": -0.0417,
+          "delta_sp_ci95": [
+            -0.0977,
+            0.0142
+          ],
+          "youden_metrics": {
+            "threshold": 0.1,
+            "tp": 269,
+            "fp": 1592,
+            "tn": 1139,
+            "fn": 120,
+            "sens": 0.6915,
+            "spec": 0.4171,
+            "fpr": 0.5829,
+            "ppv": 0.1445,
+            "npv": 0.9047,
+            "f1": 0.2391,
+            "youden_j": 0.1086,
+            "alert_rate_pct": 59.65
+          },
+          "delta_w_auc_vs_unweighted": 0.015,
+          "delta_w_auc_ci95_vs_unweighted": [
+            0.0021,
+            0.0268
+          ],
+          "p_boot_auc_vs_unweighted": 0.02,
+          "delta_w_brier_vs_unweighted": -0.0009,
+          "p_boot_brier_vs_unweighted": 0.022
+        },
+        "M3": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.12,
+          "roc_auc": 0.5871,
+          "pr_auc": 0.1718,
+          "brier": 0.108,
+          "ece": 0.0077,
+          "w_auc": 0.5699,
+          "w_auc_ci95": [
+            0.5358,
+            0.6029
+          ],
+          "w_brier": 0.1111,
+          "w_brier_ci95": [
+            0.1009,
+            0.1209
+          ],
+          "slope_global": 0.7506,
+          "slope_global_ci95": [
+            0.4929,
+            0.9884
+          ],
+          "intercept_global": -0.4565,
+          "intercept_global_ci95": [
+            -0.9845,
+            0.0216
+          ],
+          "slope_rural": 0.7243,
+          "slope_rural_ci95": [
+            0.1305,
+            1.2534
+          ],
+          "slope_urban": 0.7596,
+          "slope_urban_ci95": [
+            0.4593,
+            1.0489
+          ],
+          "tpr_rural": 0.5426,
+          "tpr_rural_ci95": [
+            0.4257,
+            0.6465
+          ],
+          "tpr_urban": 0.5119,
+          "tpr_urban_ci95": [
+            0.4564,
+            0.5661
+          ],
+          "dr": 1.06,
+          "dr_ci95": [
+            0.8155,
+            1.2882
+          ],
+          "delta_sp": -0.0156,
+          "delta_sp_ci95": [
+            -0.0715,
+            0.0412
+          ],
+          "youden_metrics": {
+            "threshold": 0.12,
+            "tp": 202,
+            "fp": 1045,
+            "tn": 1686,
+            "fn": 187,
+            "sens": 0.5193,
+            "spec": 0.6174,
+            "fpr": 0.3826,
+            "ppv": 0.162,
+            "npv": 0.9002,
+            "f1": 0.2469,
+            "youden_j": 0.1366,
+            "alert_rate_pct": 39.97
+          },
+          "delta_w_auc_vs_unweighted": 0.0122,
+          "delta_w_auc_ci95_vs_unweighted": [
+            -0.0014,
+            0.025
+          ],
+          "p_boot_auc_vs_unweighted": 0.078,
+          "delta_w_brier_vs_unweighted": 0.0001,
+          "p_boot_brier_vs_unweighted": 0.78
+        },
+        "M5": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.105,
+          "roc_auc": 0.5854,
+          "pr_auc": 0.1669,
+          "brier": 0.1082,
+          "ece": 0.0118,
+          "w_auc": 0.5637,
+          "w_auc_ci95": [
+            0.5282,
+            0.5965
+          ],
+          "w_brier": 0.1115,
+          "w_brier_ci95": [
+            0.1008,
+            0.1213
+          ],
+          "slope_global": 0.7163,
+          "slope_global_ci95": [
+            0.494,
+            0.931
+          ],
+          "intercept_global": -0.4758,
+          "intercept_global_ci95": [
+            -0.9452,
+            -0.0369
+          ],
+          "slope_rural": 0.5335,
+          "slope_rural_ci95": [
+            0.0148,
+            1.0064
+          ],
+          "slope_urban": 0.7727,
+          "slope_urban_ci95": [
+            0.5186,
+            1.0315
+          ],
+          "tpr_rural": 0.5213,
+          "tpr_rural_ci95": [
+            0.4,
+            0.6306
+          ],
+          "tpr_urban": 0.6,
+          "tpr_urban_ci95": [
+            0.5458,
+            0.6505
+          ],
+          "dr": 0.8688,
+          "dr_ci95": [
+            0.6624,
+            1.0751
+          ],
+          "delta_sp": -0.0648,
+          "delta_sp_ci95": [
+            -0.1202,
+            -0.0089
+          ],
+          "youden_metrics": {
+            "threshold": 0.105,
+            "tp": 226,
+            "fp": 1202,
+            "tn": 1529,
+            "fn": 163,
+            "sens": 0.581,
+            "spec": 0.5599,
+            "fpr": 0.4401,
+            "ppv": 0.1583,
+            "npv": 0.9037,
+            "f1": 0.2488,
+            "youden_j": 0.1408,
+            "alert_rate_pct": 45.77
+          },
+          "delta_w_auc_vs_unweighted": 0.0135,
+          "delta_w_auc_ci95_vs_unweighted": [
+            -0.005,
+            0.0332
+          ],
+          "p_boot_auc_vs_unweighted": 0.156,
+          "delta_w_brier_vs_unweighted": 0.0,
+          "p_boot_brier_vs_unweighted": 0.872
+        },
+        "M5_ABL": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.11,
+          "roc_auc": 0.5775,
+          "pr_auc": 0.1645,
+          "brier": 0.1084,
+          "ece": 0.0127,
+          "w_auc": 0.5613,
+          "w_auc_ci95": [
+            0.5283,
+            0.5948
+          ],
+          "w_brier": 0.1115,
+          "w_brier_ci95": [
+            0.1012,
+            0.1211
+          ],
+          "slope_global": 0.6796,
+          "slope_global_ci95": [
+            0.426,
+            0.9068
+          ],
+          "intercept_global": -0.5838,
+          "intercept_global_ci95": [
+            -1.1047,
+            -0.122
+          ],
+          "slope_rural": 0.5096,
+          "slope_rural_ci95": [
+            -0.0583,
+            1.0324
+          ],
+          "slope_urban": 0.7266,
+          "slope_urban_ci95": [
+            0.4596,
+            0.9961
+          ],
+          "tpr_rural": 0.5106,
+          "tpr_rural_ci95": [
+            0.4021,
+            0.6186
+          ],
+          "tpr_urban": 0.5559,
+          "tpr_urban_ci95": [
+            0.5017,
+            0.6064
+          ],
+          "dr": 0.9185,
+          "dr_ci95": [
+            0.7178,
+            1.138
+          ],
+          "delta_sp": -0.0548,
+          "delta_sp_ci95": [
+            -0.1106,
+            0.0011
+          ],
+          "youden_metrics": {
+            "threshold": 0.11,
+            "tp": 212,
+            "fp": 1188,
+            "tn": 1543,
+            "fn": 177,
+            "sens": 0.545,
+            "spec": 0.565,
+            "fpr": 0.435,
+            "ppv": 0.1514,
+            "npv": 0.8971,
+            "f1": 0.237,
+            "youden_j": 0.11,
+            "alert_rate_pct": 44.87
+          },
+          "delta_w_auc_vs_unweighted": 0.0168,
+          "delta_w_auc_ci95_vs_unweighted": [
+            -0.0019,
+            0.0359
+          ],
+          "p_boot_auc_vs_unweighted": 0.09,
+          "delta_w_brier_vs_unweighted": -0.0002,
+          "p_boot_brier_vs_unweighted": 0.514
+        }
+      },
+      "task_b_t1_25": {
+        "M1": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.15,
+          "roc_auc": 0.5975,
+          "pr_auc": 0.169,
+          "brier": 0.1079,
+          "ece": 0.0109,
+          "w_auc": 0.5886,
+          "w_auc_ci95": [
+            0.5545,
+            0.6219
+          ],
+          "w_brier": 0.1108,
+          "w_brier_ci95": [
+            0.1006,
+            0.1202
+          ],
+          "slope_global": 0.8538,
+          "slope_global_ci95": [
+            0.5666,
+            1.1255
+          ],
+          "intercept_global": -0.3022,
+          "intercept_global_ci95": [
+            -0.8886,
+            0.2388
+          ],
+          "slope_rural": 1.0853,
+          "slope_rural_ci95": [
+            0.458,
+            1.6564
+          ],
+          "slope_urban": 0.8626,
+          "slope_urban_ci95": [
+            0.5124,
+            1.1848
+          ],
+          "tpr_rural": 0.1596,
+          "tpr_rural_ci95": [
+            0.0851,
+            0.2347
+          ],
+          "tpr_urban": 0.3932,
+          "tpr_urban_ci95": [
+            0.337,
+            0.448
+          ],
+          "dr": 0.4058,
+          "dr_ci95": [
+            0.2125,
+            0.6304
+          ],
+          "delta_sp": -0.1807,
+          "delta_sp_ci95": [
+            -0.2144,
+            -0.1475
+          ],
+          "youden_metrics": {
+            "threshold": 0.15,
+            "tp": 131,
+            "fp": 648,
+            "tn": 2083,
+            "fn": 258,
+            "sens": 0.3368,
+            "spec": 0.7627,
+            "fpr": 0.2373,
+            "ppv": 0.1682,
+            "npv": 0.8898,
+            "f1": 0.2243,
+            "youden_j": 0.0995,
+            "alert_rate_pct": 24.97
+          },
+          "delta_w_auc_vs_unweighted": 0.0075,
+          "delta_w_auc_ci95_vs_unweighted": [
+            -0.0017,
+            0.017
+          ],
+          "p_boot_auc_vs_unweighted": 0.116,
+          "delta_w_brier_vs_unweighted": 0.0001,
+          "p_boot_brier_vs_unweighted": 0.664
+        },
+        "M2": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.125,
+          "roc_auc": 0.5951,
+          "pr_auc": 0.1729,
+          "brier": 0.1083,
+          "ece": 0.0134,
+          "w_auc": 0.581,
+          "w_auc_ci95": [
+            0.5455,
+            0.6135
+          ],
+          "w_brier": 0.1113,
+          "w_brier_ci95": [
+            0.101,
+            0.121
+          ],
+          "slope_global": 0.6708,
+          "slope_global_ci95": [
+            0.4429,
+            0.8801
+          ],
+          "intercept_global": -0.6282,
+          "intercept_global_ci95": [
+            -1.0931,
+            -0.2006
+          ],
+          "slope_rural": 0.6118,
+          "slope_rural_ci95": [
+            0.0568,
+            1.0638
+          ],
+          "slope_urban": 0.6982,
+          "slope_urban_ci95": [
+            0.4337,
+            0.9406
+          ],
+          "tpr_rural": 0.4149,
+          "tpr_rural_ci95": [
+            0.3196,
+            0.5147
+          ],
+          "tpr_urban": 0.522,
+          "tpr_urban_ci95": [
+            0.4656,
+            0.5788
+          ],
+          "dr": 0.7948,
+          "dr_ci95": [
+            0.6014,
+            1.0203
+          ],
+          "delta_sp": -0.0859,
+          "delta_sp_ci95": [
+            -0.1334,
+            -0.0391
+          ],
+          "youden_metrics": {
+            "threshold": 0.125,
+            "tp": 193,
+            "fp": 984,
+            "tn": 1747,
+            "fn": 196,
+            "sens": 0.4961,
+            "spec": 0.6397,
+            "fpr": 0.3603,
+            "ppv": 0.164,
+            "npv": 0.8991,
+            "f1": 0.2465,
+            "youden_j": 0.1358,
+            "alert_rate_pct": 37.72
+          },
+          "delta_w_auc_vs_unweighted": 0.0114,
+          "delta_w_auc_ci95_vs_unweighted": [
+            0.0,
+            0.0223
+          ],
+          "p_boot_auc_vs_unweighted": 0.05,
+          "delta_w_brier_vs_unweighted": -0.0005,
+          "p_boot_brier_vs_unweighted": 0.12
+        },
+        "M3": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.13,
+          "roc_auc": 0.602,
+          "pr_auc": 0.1745,
+          "brier": 0.1077,
+          "ece": 0.0074,
+          "w_auc": 0.5845,
+          "w_auc_ci95": [
+            0.5506,
+            0.6183
+          ],
+          "w_brier": 0.1109,
+          "w_brier_ci95": [
+            0.1007,
+            0.1205
+          ],
+          "slope_global": 0.8055,
+          "slope_global_ci95": [
+            0.5581,
+            1.0496
+          ],
+          "intercept_global": -0.3578,
+          "intercept_global_ci95": [
+            -0.876,
+            0.128
+          ],
+          "slope_rural": 0.7326,
+          "slope_rural_ci95": [
+            0.1908,
+            1.217
+          ],
+          "slope_urban": 0.8287,
+          "slope_urban_ci95": [
+            0.5462,
+            1.1121
+          ],
+          "tpr_rural": 0.4468,
+          "tpr_rural_ci95": [
+            0.3457,
+            0.5446
+          ],
+          "tpr_urban": 0.4847,
+          "tpr_urban_ci95": [
+            0.4271,
+            0.537
+          ],
+          "dr": 0.9217,
+          "dr_ci95": [
+            0.6948,
+            1.146
+          ],
+          "delta_sp": -0.0252,
+          "delta_sp_ci95": [
+            -0.0746,
+            0.0243
+          ],
+          "youden_metrics": {
+            "threshold": 0.13,
+            "tp": 185,
+            "fp": 915,
+            "tn": 1816,
+            "fn": 204,
+            "sens": 0.4756,
+            "spec": 0.665,
+            "fpr": 0.335,
+            "ppv": 0.1682,
+            "npv": 0.899,
+            "f1": 0.2485,
+            "youden_j": 0.1405,
+            "alert_rate_pct": 35.26
+          },
+          "delta_w_auc_vs_unweighted": 0.0133,
+          "delta_w_auc_ci95_vs_unweighted": [
+            -0.0023,
+            0.0268
+          ],
+          "p_boot_auc_vs_unweighted": 0.08,
+          "delta_w_brier_vs_unweighted": -0.0001,
+          "p_boot_brier_vs_unweighted": 0.782
+        },
+        "M5": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.105,
+          "roc_auc": 0.5953,
+          "pr_auc": 0.177,
+          "brier": 0.1078,
+          "ece": 0.0086,
+          "w_auc": 0.5724,
+          "w_auc_ci95": [
+            0.5381,
+            0.6049
+          ],
+          "w_brier": 0.1111,
+          "w_brier_ci95": [
+            0.1005,
+            0.1207
+          ],
+          "slope_global": 0.7561,
+          "slope_global_ci95": [
+            0.526,
+            0.9749
+          ],
+          "intercept_global": -0.4077,
+          "intercept_global_ci95": [
+            -0.8685,
+            0.0499
+          ],
+          "slope_rural": 0.4213,
+          "slope_rural_ci95": [
+            -0.0785,
+            0.9014
+          ],
+          "slope_urban": 0.8558,
+          "slope_urban_ci95": [
+            0.5912,
+            1.109
+          ],
+          "tpr_rural": 0.5213,
+          "tpr_rural_ci95": [
+            0.4222,
+            0.6211
+          ],
+          "tpr_urban": 0.6237,
+          "tpr_urban_ci95": [
+            0.5668,
+            0.6752
+          ],
+          "dr": 0.8357,
+          "dr_ci95": [
+            0.6722,
+            1.0183
+          ],
+          "delta_sp": -0.1136,
+          "delta_sp_ci95": [
+            -0.1613,
+            -0.064
+          ],
+          "youden_metrics": {
+            "threshold": 0.105,
+            "tp": 233,
+            "fp": 1252,
+            "tn": 1479,
+            "fn": 156,
+            "sens": 0.599,
+            "spec": 0.5416,
+            "fpr": 0.4584,
+            "ppv": 0.1569,
+            "npv": 0.9046,
+            "f1": 0.2487,
+            "youden_j": 0.1405,
+            "alert_rate_pct": 47.6
+          },
+          "delta_w_auc_vs_unweighted": 0.0596,
+          "delta_w_auc_ci95_vs_unweighted": [
+            0.032,
+            0.0867
+          ],
+          "p_boot_auc_vs_unweighted": 0.0,
+          "delta_w_brier_vs_unweighted": -0.0036,
+          "p_boot_brier_vs_unweighted": 0.0
+        },
+        "M5_ABL": {
+          "n": 3120,
+          "pos": 389,
+          "prev_pct": 12.47,
+          "thr": 0.12,
+          "roc_auc": 0.5876,
+          "pr_auc": 0.1711,
+          "brier": 0.108,
+          "ece": 0.008,
+          "w_auc": 0.5685,
+          "w_auc_ci95": [
+            0.5348,
+            0.6018
+          ],
+          "w_brier": 0.1112,
+          "w_brier_ci95": [
+            0.1007,
+            0.1206
+          ],
+          "slope_global": 0.7798,
+          "slope_global_ci95": [
+            0.5005,
+            1.0177
+          ],
+          "intercept_global": -0.385,
+          "intercept_global_ci95": [
+            -0.9361,
+            0.1207
+          ],
+          "slope_rural": 0.3511,
+          "slope_rural_ci95": [
+            -0.2372,
+            0.9251
+          ],
+          "slope_urban": 0.9016,
+          "slope_urban_ci95": [
+            0.6013,
+            1.1913
+          ],
+          "tpr_rural": 0.4574,
+          "tpr_rural_ci95": [
+            0.3636,
+            0.5556
+          ],
+          "tpr_urban": 0.5153,
+          "tpr_urban_ci95": [
+            0.46,
+            0.5657
+          ],
+          "dr": 0.8878,
+          "dr_ci95": [
+            0.6844,
+            1.1145
+          ],
+          "delta_sp": -0.0316,
+          "delta_sp_ci95": [
+            -0.0797,
+            0.0169
+          ],
+          "youden_metrics": {
+            "threshold": 0.12,
+            "tp": 195,
+            "fp": 1018,
+            "tn": 1713,
+            "fn": 194,
+            "sens": 0.5013,
+            "spec": 0.6272,
+            "fpr": 0.3728,
+            "ppv": 0.1608,
+            "npv": 0.8983,
+            "f1": 0.2434,
+            "youden_j": 0.1285,
+            "alert_rate_pct": 38.88
+          },
+          "delta_w_auc_vs_unweighted": 0.0242,
+          "delta_w_auc_ci95_vs_unweighted": [
+            0.0078,
+            0.0408
+          ],
+          "p_boot_auc_vs_unweighted": 0.006,
+          "delta_w_brier_vs_unweighted": -0.0003,
+          "p_boot_brier_vs_unweighted": 0.338
+        }
+      }
+    }
+  },
+  "epidemiology_c2_leveling_riley": {
+    "epidemiology_rural_urban": {
+      "cohort_17138": {
+        "bajo_peso_nacer": {
+          "overall_pct": 6.8,
+          "rural_pct": 8.17,
+          "urban_pct": 6.26,
+          "rural_urban_ratio": 1.304,
+          "w_rural_pct": 8.24,
+          "w_urban_pct": 6.45
+        },
+        "q220a_eq_8m": {
+          "overall_pct": 16.88,
+          "rural_pct": 13.39,
+          "urban_pct": 18.24,
+          "rural_urban_ratio": 0.734,
+          "w_rural_pct": 12.92,
+          "w_urban_pct": 19.47
+        },
+        "q220a_le_7m": {
+          "overall_pct": 3.1,
+          "rural_pct": 2.43,
+          "urban_pct": 3.37,
+          "rural_urban_ratio": 0.722,
+          "w_rural_pct": 2.37,
+          "w_urban_pct": 3.52
+        },
+        "morbilidad_compuesta": {
+          "overall_pct": 22.31,
+          "rural_pct": 19.81,
+          "urban_pct": 23.29,
+          "rural_urban_ratio": 0.851,
+          "w_rural_pct": 19.57,
+          "w_urban_pct": 24.55
+        }
+      },
+      "test_3120": {
+        "bajo_peso_nacer": {
+          "overall_pct": 6.03,
+          "rural_pct": 6.39,
+          "urban_pct": 5.91,
+          "rural_urban_ratio": 1.082,
+          "w_rural_pct": 5.94,
+          "w_urban_pct": 5.82
+        },
+        "q220a_eq_8m": {
+          "overall_pct": 17.34,
+          "rural_pct": 10.75,
+          "urban_pct": 19.37,
+          "rural_urban_ratio": 0.555,
+          "w_rural_pct": 10.88,
+          "w_urban_pct": 20.1
+        },
+        "q220a_le_7m": {
+          "overall_pct": 3.11,
+          "rural_pct": 2.04,
+          "urban_pct": 3.44,
+          "rural_urban_ratio": 0.594,
+          "w_rural_pct": 1.77,
+          "w_urban_pct": 3.42
+        },
+        "morbilidad_compuesta": {
+          "overall_pct": 22.31,
+          "rural_pct": 16.46,
+          "urban_pct": 24.11,
+          "rural_urban_ratio": 0.683,
+          "w_rural_pct": 16.2,
+          "w_urban_pct": 24.75
+        }
+      }
+    },
+    "tabla_c2_q220a_le7_ci": {
+      "M1": {
+        "n": 3120,
+        "pos": 97,
+        "prev_pct": 3.11,
+        "thr": 0.05,
+        "roc_auc": 0.5376,
+        "pr_auc": 0.0416,
+        "brier": 0.0301,
+        "ece": 0.0045,
+        "w_auc": 0.5188,
+        "w_auc_ci95": [
+          0.4465,
+          0.5922
+        ],
+        "w_brier": 0.0296,
+        "w_brier_ci95": [
+          0.0239,
+          0.0359
+        ],
+        "slope_global": 1.8579,
+        "slope_global_ci95": [
+          -0.5689,
+          4.2247
+        ],
+        "intercept_global": 2.6825,
+        "intercept_global_ci95": [
+          -5.358,
+          10.5197
+        ],
+        "slope_rural": 4.5748,
+        "slope_rural_ci95": [
+          -7.2995,
+          9.9486
+        ],
+        "slope_urban": 0.3277,
+        "slope_urban_ci95": [
+          -2.4274,
+          2.947
+        ],
+        "tpr_rural": 0.1333,
+        "tpr_rural_ci95": [
+          0.0,
+          0.3125
+        ],
+        "tpr_urban": 0.0122,
+        "tpr_urban_ci95": [
+          0.0,
+          0.0417
+        ],
+        "dr": 10.9333,
+        "dr_ci95": [
+          0.0,
+          25.3533
+        ],
+        "delta_sp": -0.0001,
+        "delta_sp_ci95": [
+          -0.005,
+          0.0054
+        ],
+        "youden_metrics": {
+          "threshold": 0.05,
+          "tp": 3,
+          "fp": 10,
+          "tn": 3013,
+          "fn": 94,
+          "sens": 0.0309,
+          "spec": 0.9967,
+          "fpr": 0.0033,
+          "ppv": 0.2308,
+          "npv": 0.9697,
+          "f1": 0.0545,
+          "youden_j": 0.0276,
+          "alert_rate_pct": 0.42
+        }
+      },
+      "M2": {
+        "n": 3120,
+        "pos": 97,
+        "prev_pct": 3.11,
+        "thr": 0.055,
+        "roc_auc": 0.5362,
+        "pr_auc": 0.038,
+        "brier": 0.0302,
+        "ece": 0.0028,
+        "w_auc": 0.5481,
+        "w_auc_ci95": [
+          0.4879,
+          0.6061
+        ],
+        "w_brier": 0.0297,
+        "w_brier_ci95": [
+          0.0242,
+          0.0361
+        ],
+        "slope_global": 0.3483,
+        "slope_global_ci95": [
+          -0.2065,
+          0.8083
+        ],
+        "intercept_global": -2.239,
+        "intercept_global_ci95": [
+          -4.2619,
+          -0.7636
+        ],
+        "slope_rural": 1.0745,
+        "slope_rural_ci95": [
+          -2.8951,
+          2.1362
+        ],
+        "slope_urban": 0.0144,
+        "slope_urban_ci95": [
+          -0.5785,
+          0.5525
+        ],
+        "tpr_rural": 0.1333,
+        "tpr_rural_ci95": [
+          0.0,
+          0.3125
+        ],
+        "tpr_urban": 0.0244,
+        "tpr_urban_ci95": [
+          0.0,
+          0.0632
+        ],
+        "dr": 5.4667,
+        "dr_ci95": [
+          0.0,
+          21.2516
+        ],
+        "delta_sp": -0.0681,
+        "delta_sp_ci95": [
+          -0.0809,
+          -0.0549
+        ],
+        "youden_metrics": {
+          "threshold": 0.055,
+          "tp": 4,
+          "fp": 205,
+          "tn": 2818,
+          "fn": 93,
+          "sens": 0.0412,
+          "spec": 0.9322,
+          "fpr": 0.0678,
+          "ppv": 0.0191,
+          "npv": 0.9681,
+          "f1": 0.0261,
+          "youden_j": -0.0266,
+          "alert_rate_pct": 6.7
+        }
+      },
+      "M3": {
+        "n": 3120,
+        "pos": 97,
+        "prev_pct": 3.11,
+        "thr": 0.05,
+        "roc_auc": 0.5321,
+        "pr_auc": 0.0426,
+        "brier": 0.0302,
+        "ece": 0.0025,
+        "w_auc": 0.5554,
+        "w_auc_ci95": [
+          0.4896,
+          0.6176
+        ],
+        "w_brier": 0.0296,
+        "w_brier_ci95": [
+          0.024,
+          0.0358
+        ],
+        "slope_global": 0.3776,
+        "slope_global_ci95": [
+          -0.1216,
+          0.8112
+        ],
+        "intercept_global": -2.1358,
+        "intercept_global_ci95": [
+          -3.8688,
+          -0.6618
+        ],
+        "slope_rural": 0.932,
+        "slope_rural_ci95": [
+          -2.7274,
+          2.135
+        ],
+        "slope_urban": 0.186,
+        "slope_urban_ci95": [
+          -0.3217,
+          0.6342
+        ],
+        "tpr_rural": 0.1333,
+        "tpr_rural_ci95": [
+          0.0,
+          0.3125
+        ],
+        "tpr_urban": 0.122,
+        "tpr_urban_ci95": [
+          0.061,
+          0.1928
+        ],
+        "dr": 1.0933,
+        "dr_ci95": [
+          0.0,
+          3.4688
+        ],
+        "delta_sp": -0.1073,
+        "delta_sp_ci95": [
+          -0.1256,
+          -0.0892
+        ],
+        "youden_metrics": {
+          "threshold": 0.05,
+          "tp": 12,
+          "fp": 333,
+          "tn": 2690,
+          "fn": 85,
+          "sens": 0.1237,
+          "spec": 0.8898,
+          "fpr": 0.1102,
+          "ppv": 0.0348,
+          "npv": 0.9694,
+          "f1": 0.0543,
+          "youden_j": 0.0136,
+          "alert_rate_pct": 11.06
+        }
+      },
+      "M5": {
+        "n": 3120,
+        "pos": 97,
+        "prev_pct": 3.11,
+        "thr": 0.06,
+        "roc_auc": 0.5599,
+        "pr_auc": 0.0541,
+        "brier": 0.0301,
+        "ece": 0.0015,
+        "w_auc": 0.5787,
+        "w_auc_ci95": [
+          0.5098,
+          0.6365
+        ],
+        "w_brier": 0.0295,
+        "w_brier_ci95": [
+          0.0239,
+          0.0358
+        ],
+        "slope_global": 0.5234,
+        "slope_global_ci95": [
+          -0.0164,
+          0.9997
+        ],
+        "intercept_global": -1.635,
+        "intercept_global_ci95": [
+          -3.5616,
+          -0.0393
+        ],
+        "slope_rural": 1.1785,
+        "slope_rural_ci95": [
+          -0.9054,
+          2.4822
+        ],
+        "slope_urban": 0.3618,
+        "slope_urban_ci95": [
+          -0.2069,
+          0.8341
+        ],
+        "tpr_rural": 0.0667,
+        "tpr_rural_ci95": [
+          0.0,
+          0.2143
+        ],
+        "tpr_urban": 0.0854,
+        "tpr_urban_ci95": [
+          0.0286,
+          0.1528
+        ],
+        "dr": 0.781,
+        "dr_ci95": [
+          0.0,
+          4.2274
+        ],
+        "delta_sp": -0.0286,
+        "delta_sp_ci95": [
+          -0.0386,
+          -0.0187
+        ],
+        "youden_metrics": {
+          "threshold": 0.06,
+          "tp": 8,
+          "fp": 90,
+          "tn": 2933,
+          "fn": 89,
+          "sens": 0.0825,
+          "spec": 0.9702,
+          "fpr": 0.0298,
+          "ppv": 0.0816,
+          "npv": 0.9705,
+          "f1": 0.0821,
+          "youden_j": 0.0527,
+          "alert_rate_pct": 3.14
+        }
+      },
+      "M5_ABL": {
+        "n": 3120,
+        "pos": 97,
+        "prev_pct": 3.11,
+        "thr": 0.055,
+        "roc_auc": 0.53,
+        "pr_auc": 0.0491,
+        "brier": 0.03,
+        "ece": 0.001,
+        "w_auc": 0.5517,
+        "w_auc_ci95": [
+          0.4822,
+          0.6147
+        ],
+        "w_brier": 0.0295,
+        "w_brier_ci95": [
+          0.0239,
+          0.0358
+        ],
+        "slope_global": 0.5897,
+        "slope_global_ci95": [
+          -0.0287,
+          1.1221
+        ],
+        "intercept_global": -1.4002,
+        "intercept_global_ci95": [
+          -3.6312,
+          0.3328
+        ],
+        "slope_rural": 1.7139,
+        "slope_rural_ci95": [
+          -1.6087,
+          2.7705
+        ],
+        "slope_urban": 0.3064,
+        "slope_urban_ci95": [
+          -0.2749,
+          0.8482
+        ],
+        "tpr_rural": 0.1333,
+        "tpr_rural_ci95": [
+          0.0,
+          0.3125
+        ],
+        "tpr_urban": 0.061,
+        "tpr_urban_ci95": [
+          0.0132,
+          0.1176
+        ],
+        "dr": 2.1867,
+        "dr_ci95": [
+          0.0,
+          10.6795
+        ],
+        "delta_sp": -0.0302,
+        "delta_sp_ci95": [
+          -0.0411,
+          -0.0201
+        ],
+        "youden_metrics": {
+          "threshold": 0.055,
+          "tp": 7,
+          "fp": 99,
+          "tn": 2924,
+          "fn": 90,
+          "sens": 0.0722,
+          "spec": 0.9673,
+          "fpr": 0.0327,
+          "ppv": 0.066,
+          "npv": 0.9701,
+          "f1": 0.069,
+          "youden_j": 0.0394,
+          "alert_rate_pct": 3.4
+        }
+      }
+    },
+    "rural_mitigation_leveling_down": {
+      "M2": {
+        "pre_thr": 0.255,
+        "pre_tpr_rural": 0.124,
+        "pre_tpr_rural_ci95": [
+          0.0699,
+          0.1803
+        ],
+        "pre_tpr_urban": 0.4957,
+        "pre_tpr_urban_ci95": [
+          0.4554,
+          0.535
+        ],
+        "pre_dr": 0.2501,
+        "pre_dr_ci95": [
+          0.1424,
+          0.3649
+        ],
+        "pre_delta_sp": -0.3056,
+        "pre_delta_sp_ci95": [
+          -0.3335,
+          -0.2784
+        ],
+        "post_thr_rural": 0.23,
+        "post_thr_urban": 0.245,
+        "post_tpr_rural": 0.2314,
+        "post_tpr_rural_ci95": [
+          0.1597,
+          0.3008
+        ],
+        "post_tpr_urban": 0.5791,
+        "post_tpr_urban_ci95": [
+          0.5386,
+          0.6186
+        ],
+        "post_spec_rural": 0.8567,
+        "post_spec_urban": 0.5867,
+        "post_dr": 0.3996,
+        "post_dr_ci95": [
+          0.2708,
+          0.5242
+        ],
+        "post_delta_sp": -0.2954,
+        "post_delta_sp_ci95": [
+          -0.3321,
+          -0.2567
+        ],
+        "urban_tpr_drop_pp": 8.34
+      },
+      "M3": {
+        "pre_thr": 0.245,
+        "pre_tpr_rural": 0.2149,
+        "pre_tpr_rural_ci95": [
+          0.1408,
+          0.2818
+        ],
+        "pre_tpr_urban": 0.5304,
+        "pre_tpr_urban_ci95": [
+          0.4879,
+          0.568
+        ],
+        "pre_dr": 0.4051,
+        "pre_dr_ci95": [
+          0.2673,
+          0.5431
+        ],
+        "pre_delta_sp": -0.2662,
+        "pre_delta_sp_ci95": [
+          -0.3018,
+          -0.2314
+        ],
+        "post_thr_rural": 0.235,
+        "post_thr_urban": 0.245,
+        "post_tpr_rural": 0.2397,
+        "post_tpr_rural_ci95": [
+          0.1653,
+          0.3065
+        ],
+        "post_tpr_urban": 0.5304,
+        "post_tpr_urban_ci95": [
+          0.4879,
+          0.568
+        ],
+        "post_spec_rural": 0.8453,
+        "post_spec_urban": 0.642,
+        "post_dr": 0.4518,
+        "post_dr_ci95": [
+          0.3134,
+          0.5878
+        ],
+        "post_delta_sp": -0.2309,
+        "post_delta_sp_ci95": [
+          -0.2686,
+          -0.1917
+        ],
+        "urban_tpr_drop_pp": 0.0
+      }
+    },
+    "cox_snell_observed": {
+      "task_a_M2": {
+        "ll_model": -1593.56,
+        "ll_null": -1656.02,
+        "r2_cox_snell": 0.0392,
+        "r2_nagelkerke": 0.06,
+        "prevalence": 0.2231
+      },
+      "task_a_M3": {
+        "ll_model": -1588.57,
+        "ll_null": -1656.02,
+        "r2_cox_snell": 0.0423,
+        "r2_nagelkerke": 0.0647,
+        "prevalence": 0.2231
+      },
+      "bpn_oms_M2": {
+        "ll_model": -692.0,
+        "ll_null": -710.34,
+        "r2_cox_snell": 0.0117,
+        "r2_nagelkerke": 0.0319,
+        "prevalence": 0.0603
+      },
+      "bpn_oms_M3": {
+        "ll_model": -691.79,
+        "ll_null": -710.34,
+        "r2_cox_snell": 0.0118,
+        "r2_nagelkerke": 0.0323,
+        "prevalence": 0.0603
+      },
+      "task_b_xent_M3": {
+        "ll_model": -1158.58,
+        "ll_null": -1173.58,
+        "r2_cox_snell": 0.0096,
+        "r2_nagelkerke": 0.0181,
+        "prevalence": 0.1247
+      },
+      "task_b_xent_M5": {
+        "ll_model": -1161.35,
+        "ll_null": -1173.58,
+        "r2_cox_snell": 0.0078,
+        "r2_nagelkerke": 0.0148,
+        "prevalence": 0.1247
+      },
+      "task_b_t1_M5": {
+        "ll_model": -1120.68,
+        "ll_null": -1173.58,
+        "r2_cox_snell": 0.0333,
+        "r2_nagelkerke": 0.0631,
+        "prevalence": 0.1247
+      }
+    },
+    "riley_recalculated": {
+      "deff_kish_weights_only": 1.8413,
+      "deff_assumed_complex_design": 1.5,
+      "n_train_effective_deff15": 7705,
+      "task_a_nominal_r2_010": {
+        "n1_base": 267,
+        "n1_deff": 400,
+        "n2_base": 2123,
+        "n2_deff": 3184,
+        "epv_at_n2": 18.94,
+        "r2_cs_adj_used": 0.1
+      },
+      "task_a_observed_m3": {
+        "n1_base": 267,
+        "n1_deff": 400,
+        "n2_base": 5194,
+        "n2_deff": 7790,
+        "epv_at_n2": 46.34,
+        "r2_cs_adj_used": 0.0423
+      },
+      "bpn_oms_observed_m2": {
+        "n1_base": 98,
+        "n1_deff": 147,
+        "n2_base": 19106,
+        "n2_deff": 28659,
+        "epv_at_n2": 51.97,
+        "r2_cs_adj_used": 0.0117
+      },
+      "task_b_xent_observed_m5": {
+        "n1_base": 145,
+        "n1_deff": 217,
+        "n2_base": 25275,
+        "n2_deff": 37912,
+        "epv_at_n2": 120.74,
+        "r2_cs_adj_used": 0.0078
+      },
+      "task_b_t1_observed_m5": {
+        "n1_base": 145,
+        "n1_deff": 217,
+        "n2_base": 6631,
+        "n2_deff": 9947,
+        "epv_at_n2": 27.88,
+        "r2_cs_adj_used": 0.0333
+      }
+    }
+  }
+}
