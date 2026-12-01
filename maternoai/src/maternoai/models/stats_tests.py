@@ -1,13 +1,17 @@
 """
 Pruebas de hipótesis estadísticas para comparación de modelos clínicos:
-DeLong, McNemar, Wilcoxon y Bootstrap para intervalos de confianza al 95%.
+DeLong, McNemar, Wilcoxon (contrastes pareados no ponderados exploratorios)
+y Bootstrap / Bootstrap estratificado por conglomerados (V022 × V021 × V005)
+para inferencia compatible con diseños muestrales complejos.
 """
 
 from __future__ import annotations
 
 import numpy as np
+import pandas as pd
 from scipy import stats
 from sklearn.metrics import brier_score_loss, roc_auc_score
+from statsmodels.stats.multitest import multipletests
 
 
 def delong_roc_test(
@@ -189,3 +193,175 @@ def cluster_bootstrap_ci(
             round(float(np.percentile(brier_scores, 100 * (1 - alpha / 2))), 4),
         ),
     }
+
+
+def generate_stratified_cluster_boot_indices(
+    strata: np.ndarray,
+    clusters: np.ndarray,
+    n_bootstraps: int = 1000,
+    seed: int = 42,
+    lonely_psu: str = "pool",
+) -> tuple[list[np.ndarray], dict[str, int]]:
+    """
+    Genera índices de remuestreo bootstrap estratificado por conglomerados (V022 × V021).
+
+    Parámetros de lonely PSU (estratos con K_h == 1 conglomerado):
+    - lonely_psu='pool': agrupa todos los conglomerados solitarios en un pseudo-estrato residual
+      para estimar varianza inter-conglomerado sin anular su contribución.
+    - lonely_psu='certainty': conserva los estratos solitarios como unidades de certeza (sin
+      contribución adicional a la varianza de muestreo entre PSU dentro de estrato).
+    """
+    strata_arr = np.asarray(strata)
+    clusters_arr = np.asarray(clusters)
+    df_sc = pd.DataFrame({"s": strata_arr, "c": clusters_arr, "i": np.arange(len(strata_arr))})
+
+    multi_strata: list[list[np.ndarray]] = []
+    lonely_clusters: list[np.ndarray] = []
+    n_strata_total = 0
+    n_lonely_strata = 0
+
+    for _, grp_s in df_sc.groupby("s", sort=False):
+        n_strata_total += 1
+        c_list = [grp_c["i"].to_numpy() for _, grp_c in grp_s.groupby("c", sort=False)]
+        if len(c_list) >= 2:
+            multi_strata.append(c_list)
+        else:
+            n_lonely_strata += 1
+            lonely_clusters.extend(c_list)
+
+    certainty_idx = np.concatenate(lonely_clusters) if (lonely_psu == "certainty" and lonely_clusters) else None
+    if lonely_psu == "pool":
+        if len(lonely_clusters) >= 2:
+            multi_strata.append(lonely_clusters)
+        elif len(lonely_clusters) == 1:
+            certainty_idx = lonely_clusters[0]
+
+    rng = np.random.RandomState(seed)
+    boot_indices: list[np.ndarray] = []
+    for _ in range(n_bootstraps):
+        parts = []
+        for c_list in multi_strata:
+            k = len(c_list)
+            chosen = rng.randint(0, k, k)
+            for idx_c in chosen:
+                parts.append(c_list[idx_c])
+        if certainty_idx is not None:
+            parts.append(certainty_idx)
+        boot_indices.append(np.concatenate(parts))
+
+    meta = {
+        "n_strata_total": n_strata_total,
+        "n_multi_psu_strata": n_strata_total - n_lonely_strata,
+        "n_lonely_strata": n_lonely_strata,
+        "n_clusters_total": int(df_sc["c"].nunique()),
+    }
+    return boot_indices, meta
+
+
+def stratified_cluster_bootstrap_paired_test(
+    y_true: np.ndarray,
+    y_prob_a: np.ndarray,
+    y_prob_b: np.ndarray,
+    strata: np.ndarray,
+    clusters: np.ndarray,
+    sample_weight: np.ndarray | None = None,
+    n_bootstraps: int = 1000,
+    alpha: float = 0.05,
+    seed: int = 42,
+    lonely_psu: str = "pool",
+    boot_indices: list[np.ndarray] | None = None,
+) -> dict[str, float | tuple[float, float]]:
+    """
+    Contraste pareado compatible con diseño muestral complejo (V022 × V021 × V005)
+    para comparar ΔW-AUC y ΔW-Brier entre dos modelos sobre la misma muestra.
+    """
+    yt = np.asarray(y_true).astype(int)
+    pa = np.asarray(y_prob_a, dtype=float)
+    pb = np.asarray(y_prob_b, dtype=float)
+    sw = np.asarray(sample_weight, dtype=float) if sample_weight is not None else np.ones(len(yt), dtype=float)
+    sw = sw / max(float(sw.mean()), 1e-12)
+
+    if boot_indices is None:
+        boot_indices, _ = generate_stratified_cluster_boot_indices(
+            strata, clusters, n_bootstraps=n_bootstraps, seed=seed, lonely_psu=lonely_psu
+        )
+
+    pt_auc_a = float(roc_auc_score(yt, pa, sample_weight=sw))
+    pt_auc_b = float(roc_auc_score(yt, pb, sample_weight=sw))
+    pt_brier_a = float(brier_score_loss(yt, pa, sample_weight=sw))
+    pt_brier_b = float(brier_score_loss(yt, pb, sample_weight=sw))
+
+    d_auc, d_brier = [], []
+    for idx in boot_indices:
+        yb = yt[idx]
+        if len(np.unique(yb)) < 2:
+            continue
+        wb = sw[idx]
+        wb = wb / max(float(wb.mean()), 1e-12)
+        d_auc.append(roc_auc_score(yb, pa[idx], sample_weight=wb) - roc_auc_score(yb, pb[idx], sample_weight=wb))
+        d_brier.append(brier_score_loss(yb, pa[idx], sample_weight=wb) - brier_score_loss(yb, pb[idx], sample_weight=wb))
+
+    d_auc_arr = np.asarray(d_auc, dtype=float)
+    d_brier_arr = np.asarray(d_brier, dtype=float)
+    p_auc = float(min(1.0, 2.0 * min(np.mean(d_auc_arr <= 0), np.mean(d_auc_arr >= 0))))
+    p_brier = float(min(1.0, 2.0 * min(np.mean(d_brier_arr <= 0), np.mean(d_brier_arr >= 0))))
+
+    lo_q = 100.0 * (alpha / 2.0)
+    hi_q = 100.0 * (1.0 - alpha / 2.0)
+    return {
+        "delta_w_auc": round(pt_auc_a - pt_auc_b, 4),
+        "delta_w_auc_ci95": (round(float(np.percentile(d_auc_arr, lo_q)), 4), round(float(np.percentile(d_auc_arr, hi_q)), 4)),
+        "p_boot_w_auc": round(p_auc, 4),
+        "delta_w_brier": round(pt_brier_a - pt_brier_b, 4),
+        "delta_w_brier_ci95": (round(float(np.percentile(d_brier_arr, lo_q)), 4), round(float(np.percentile(d_brier_arr, hi_q)), 4)),
+        "p_boot_w_brier": round(p_brier, 4),
+    }
+
+
+def survey_pairwise_holm_matrix(
+    y_true: np.ndarray,
+    probs_map: dict[str, np.ndarray],
+    strata: np.ndarray,
+    clusters: np.ndarray,
+    sample_weight: np.ndarray | None = None,
+    n_bootstraps: int = 1000,
+    seed: int = 42,
+    lonely_psu: str = "pool",
+) -> list[dict]:
+    """
+    Construye la matriz pareada completa (10 pares entre M1–M5) bajo diseño muestral complejo
+    (V022 × V021 × V005) con ajuste de Holm-Bonferroni para ΔW-AUC y ΔW-Brier.
+    """
+    codes = list(probs_map.keys())
+    boot_indices, _ = generate_stratified_cluster_boot_indices(
+        strata, clusters, n_bootstraps=n_bootstraps, seed=seed, lonely_psu=lonely_psu
+    )
+    rows = []
+    for i in range(len(codes)):
+        for j in range(i + 1, len(codes)):
+            c1, c2 = codes[i], codes[j]
+            res = stratified_cluster_bootstrap_paired_test(
+                y_true,
+                probs_map[c2],
+                probs_map[c1],
+                strata=strata,
+                clusters=clusters,
+                sample_weight=sample_weight,
+                n_bootstraps=n_bootstraps,
+                seed=seed,
+                lonely_psu=lonely_psu,
+                boot_indices=boot_indices,
+            )
+            rows.append({
+                "pair": f"{c2} vs. {c1}",
+                **res,
+            })
+
+    p_aucs = [r["p_boot_w_auc"] for r in rows]
+    p_briers = [r["p_boot_w_brier"] for r in rows]
+    _, holm_auc, _, _ = multipletests(p_aucs, method="holm")
+    _, holm_brier, _, _ = multipletests(p_briers, method="holm")
+    for idx, r in enumerate(rows):
+        r["p_holm_w_auc"] = round(float(holm_auc[idx]), 4)
+        r["p_holm_w_brier"] = round(float(holm_brier[idx]), 4)
+    return rows

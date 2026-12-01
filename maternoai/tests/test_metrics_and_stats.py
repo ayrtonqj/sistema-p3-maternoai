@@ -1,7 +1,12 @@
 import numpy as np
 
 from maternoai.models.metrics import compute_clinical_metrics, compute_dca_curve
-from maternoai.models.stats_tests import bootstrap_ci, delong_roc_test, mcnemar_test
+from maternoai.models.stats_tests import (
+    bootstrap_ci,
+    delong_roc_test,
+    mcnemar_test,
+    survey_pairwise_holm_matrix,
+)
 
 
 def test_compute_clinical_metrics():
@@ -40,3 +45,25 @@ def test_mcnemar_and_bootstrap():
 
     ci = bootstrap_ci(y_true, np.random.rand(40), n_bootstraps=50)
     assert "roc_auc_ci95" in ci
+
+
+def test_survey_pairwise_holm_matrix():
+    rng = np.random.RandomState(42)
+    n = 80
+    y_true = np.tile([0, 1, 0, 0], 20)
+    strata = np.repeat([1, 2, 3], [30, 30, 20])
+    clusters = np.repeat(np.arange(9), [10, 10, 10, 10, 10, 10, 20, 0, 0])
+    weights = rng.uniform(0.5, 2.0, n)
+    probs_map = {
+        "M1": rng.uniform(0.1, 0.5, n),
+        "M2": np.where(y_true == 1, 0.75, 0.25),
+    }
+    res_pool = survey_pairwise_holm_matrix(
+        y_true, probs_map, strata=strata, clusters=clusters, sample_weight=weights, n_bootstraps=40, lonely_psu="pool"
+    )
+    res_cert = survey_pairwise_holm_matrix(
+        y_true, probs_map, strata=strata, clusters=clusters, sample_weight=weights, n_bootstraps=40, lonely_psu="certainty"
+    )
+    assert len(res_pool) == 1
+    assert res_pool[0]["delta_w_auc"] > 0.2
+    assert "p_holm_w_auc" in res_cert[0]

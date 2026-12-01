@@ -80,23 +80,23 @@ def fig1_framework(n3: dict):
     boxes = [
         (0.20, 2.95, 2.80, 2.35, "#EFF6FF", "#2563EB",
          "1. Cohorte INEI ENDES 2024\n(17.608 → 17.138 díadas)",
-         "• Exclusiones: 456 peso + 14 CPN\n• Exclusión M14, M13, HA57\n• t₀ basal (22; +sens. edad conc.)\n• t₁ +3 gestacionales (25)\n• Diseño V022 × V021 × V005"),
+         "• 470 excl. + sensibilidad IPW\n• Exclusión M14, M13, HA57\n• X_ent (22; rezago ≤1,5 vs >1,5 a.)\n• t₁ +3 gestacionales (25)\n• Diseño V022 × V021 × V005"),
         (3.32, 2.95, 2.80, 2.35, "#ECFDF5", "#059669",
          "2. Partición Geográfica\n(Sin solapamiento dptal.)",
-         "• Train: 16 dptos. (n = 11.558)\n• Validación: 4 dptos. (n = 2.460)\n• Test: 5 dptos. (n = 3.120)\n  (Amaz., Areq., Call., Ica, Puno)\n• IECV 5-Fold (25 dptos.)"),
+         "• Train: 16 dptos. (n = 11.558)\n• Validación: 4 dptos. (n = 2.460)\n• Test: 5 dptos. (n = 3.120)\n  (Amaz., Areq., Call., Ica, Puno)\n• IECV explor. 5-Fold (25 dptos.)"),
         (6.44, 2.95, 2.80, 2.35, "#FEF3C7", "#D97706",
-         "3. Modelado y Calibración\n(Optuna TPE · 20 trials)",
-         "• M1 (LR), M2 (RF), M3 (XGB)\n• M4 (Stack), M5 (Prior+HGB)\n• Imputación por pliegue (NaN)\n• Platt Scaling en Train-OOF\n• Ablación M5 vs HistGB solo"),
+         "3. Modelado y Calibración\n(Optuna TPE · 20/50 trials)",
+         "• M1 (LR), M2 (RF), M3 (XGB)\n• M4 (Stack), M5 (Prior+HGB)\n• Estabilidad 5 semillas\n• Platt Scaling en Train-OOF\n• Ablación M5 vs HistGB solo"),
         (9.56, 2.95, 2.80, 2.35, "#FEF2F2", "#DC2626",
-         "4. Validación → Test\n(Umbrales y Auditoría)",
-         "• Selección por Score en Valid.\n• Umbral Youden J (principal),\n  Top-30 % y F2 (Anexo B)\n• Bootstrap V022×V021 / DeLong\n• DCA explor., SHAP y equidad"),
+         "4. Validación → Test\n(Diseño y Mitigación)",
+         "• Matriz pareada V022×V021 (Holm)\n• Coprimario BPN OMS + Q220A ≤7\n• Youden J, Top-30 %, F2 (Anexo B)\n• Mitigación umbral estratif. rural\n• Lonely PSU, DCA, SHAP, equidad"),
     ]
     for x, y, w, h, fc, ec, title, body in boxes:
         rect = patches.FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.08,rounding_size=0.14",
                                       facecolor=fc, edgecolor=ec, linewidth=1.8)
         ax.add_patch(rect)
         ax.text(x + w / 2, y + h - 0.38, title, ha="center", va="center", fontsize=10.2, fontweight="bold", color="#0F172A")
-        ax.text(x + 0.14, y + h - 0.85, body, ha="left", va="top", fontsize=9.0, color="#1E293B", linespacing=1.38)
+        ax.text(x + 0.14, y + h - 0.85, body, ha="left", va="top", fontsize=8.8, color="#1E293B", linespacing=1.38)
 
     for x0, x1 in [(3.03, 3.29), (6.15, 6.41), (9.27, 9.53)]:
         ax.annotate("", xy=(x1, 4.12), xytext=(x0, 4.12),
@@ -106,26 +106,26 @@ def fig1_framework(n3: dict):
     rect_a = patches.FancyBboxPatch((0.20, 0.30), 5.95, 2.15, boxstyle="round,pad=0.08,rounding_size=0.14",
                                     facecolor="#F8FAFC", edgecolor="#0F766E", linewidth=1.6)
     ax.add_patch(rect_a)
-    ax.text(3.17, 2.18, "Tarea A — Desenlace Neonatal Adverso Compuesto (22,31 %)", ha="center", va="center",
-            fontsize=10.3, fontweight="bold", color="#0F766E")
+    ax.text(3.17, 2.18, "Tarea A — Compuesto (22,31 %) y BPN Exacto OMS (6,03 %)", ha="center", va="center",
+            fontsize=10.1, fontweight="bold", color="#0F766E")
     ax.text(0.40, 1.82,
-            "• BPN (<2.500 g) o Pretérmino (Q220A <9 m); Test n = 3.120\n"
-            "• Ref. Val: M2 (Val = 0,5746 → Test = 0,6280); M3 Test = 0,6301\n"
-            "• Youden (0,26): Sens = 0,431 | Espec = 0,736 | VPP = 0,319\n"
-            "• t₀ (22): V012 0,6259 vs conc. 0,6241 (p = 0,442) · IECV M3 0,606",
-            ha="left", va="top", fontsize=8.9, color="#1E293B", linespacing=1.40)
+            "• Comp.: M2 W-AUC 0,6334 / M3 0,6364; BPN OMS: M3 W-AUC 0,5915\n"
+            "• Rezago X_ent: ≤1,5 a. W-AUC 0,6738 vs >1,5 a. 0,6046 (IPW Δ=+0,0007)\n"
+            "• Subdetección rural M2 DR 0,250 → umbral estratif. DR 0,781\n"
+            "• Estab. 5 sem. M3 = 0,6310 ± 0,0008 · Q220A ≤7 M3 W-AUC = 0,5554",
+            ha="left", va="top", fontsize=8.6, color="#1E293B", linespacing=1.40)
 
     rect_b = patches.FancyBboxPatch((6.40, 0.30), 5.96, 2.15, boxstyle="round,pad=0.08,rounding_size=0.14",
                                     facecolor="#F8FAFC", edgecolor="#B91C1C", linewidth=1.6)
     ax.add_patch(rect_b)
     ax.text(9.38, 2.18, "Tarea B — Control Prenatal Insuficiente (<6 CPN; 10,51 %)", ha="center", va="center",
-            fontsize=10.3, fontweight="bold", color="#B91C1C")
+            fontsize=10.1, fontweight="bold", color="#B91C1C")
     ax.text(6.60, 1.82,
-            "• Primario t₀ (22 pred.): M5 = 0,5975 (conc.: 0,5984; p = 0,880)\n"
-            "• Extendido t₁ (25 pred.): M5 = 0,6522 (sin anemia: −0,040; p = 0,0002)\n"
+            "• Primario X_ent (22): M5 = 0,5975 (conc.: 0,5984; p = 0,880; VPP 0,155)\n"
+            "• Extendido t₁ (25): M5 = 0,6522 (sin anemia: −0,040; p = 0,0002)\n"
             "• Ablación Test t₁: HistGB solo 0,6551 vs M5 0,6522 (p = 0,445)\n"
-            "• Youden t₀ (0,09): Sens 0,648, VPP 0,155 | t₁ (0,10): Sens 0,494, VPP 0,199",
-            ha="left", va="top", fontsize=8.7, color="#1E293B", linespacing=1.40)
+            "• Estab. 5 sem. M5 t₁ = 0,6523 ± 0,0017 · Optuna 50t = 0,6543",
+            ha="left", va="top", fontsize=8.6, color="#1E293B", linespacing=1.40)
 
     fig.tight_layout(pad=0.35)
     fig.savefig(FIG_DIR / "figura1_marco_metodologico.png", dpi=600, bbox_inches="tight")
@@ -332,12 +332,13 @@ def fig6_geo_and_fairness(n3):
     ax.grid(axis="y", alpha=0.25, linestyle=":")
     ax.legend(loc="upper left", frameon=True, framealpha=0.95, edgecolor="#CBD5E1")
 
-    # Panel B: Exploratory Fairness under Youden threshold (TPR & Specificity across Rural/Urban & Selva)
+    # Panel B: Exploratory Fairness under Youden + Rural Mitigation in Task A (M2)
     ax = axes[1]
     fa = n3["task_a"]["fairness_youden"]
     fb = n3["task_b"]["fairness_youden"]
-    groups = ["Rural\n(T. A)", "Urbano\n(T. A)", "Selva*\n(T. A)", "Rural\n(T. B)", "Urbano\n(T. B)", "Selva*\n(T. B)"]
-    sub_objs = [fa["rural"], fa["urban"], fa["regions"]["Selva"], fb["rural"], fb["urban"], fb["regions"]["Selva"]]
+    groups = ["Rur. Base\n(T. A M2)", "Rur. Mitig.\n(T. A M2)", "Urbano\n(T. A M2)", "Rural\n(T. B M5)", "Urbano\n(T. B M5)", "Selva*\n(T. B M5)"]
+    mit_r = {"w_auc": 0.5778, "tpr": 0.2975, "spec": 0.8371}
+    sub_objs = [fa["rural"], mit_r, fa["urban"], fb["rural"], fb["urban"], fb["regions"]["Selva"]]
     tprs = [s["tpr"] for s in sub_objs]
     specs = [s["spec"] for s in sub_objs]
     waucs = [s["w_auc"] for s in sub_objs]
@@ -348,15 +349,15 @@ def fig6_geo_and_fairness(n3):
     ax.bar(xg, tprs, wg, color="#059669", label="Sensibilidad (TPR)")
     ax.bar(xg + wg, specs, wg, color="#D97706", label="Especificidad (TNR)")
     ax.axvline(2.5, color="#64748B", ls="--", lw=1.3)
-    ax.text(1.0, 1.15, "Tarea A (M2 · Youden=0,26)\nDR = 0,250 [0,14–0,36]", ha="center", va="top", fontsize=8.6, fontweight="bold", color="#0F766E")
-    ax.text(4.0, 1.15, "Tarea B (M5 t₁ · Youden=0,10)\nDR = 1,017 [0,77–1,27]", ha="center", va="top", fontsize=8.6, fontweight="bold", color="#B91C1C")
-    ax.text(2.5, -0.17, "*Selva en Test = 1 departamento (Amazonas); análisis exploratorio (IC_estrat V022×V021)",
+    ax.text(1.0, 1.15, "Tarea A (M2): DR base 0,250 →\nMitig. umbral estr. DR = 0,781", ha="center", va="top", fontsize=8.4, fontweight="bold", color="#0F766E")
+    ax.text(4.0, 1.15, "Tarea B (M5 t₁ · Youden=0,10)\nDR = 1,017 [0,77–1,27]", ha="center", va="top", fontsize=8.4, fontweight="bold", color="#B91C1C")
+    ax.text(2.5, -0.17, "*Selva en Test = 1 departamento (Amazonas); análisis exploratorio (IC_estrat V022×V021×V005)",
             ha="center", va="top", fontsize=8.2, style="italic", color="#475569", transform=ax.get_xaxis_transform())
     ax.set_xticks(xg)
     ax.set_xticklabels(groups)
     ax.set_ylim(0.0, 1.19)
     ax.set_ylabel("Desempeño en Test (n = 3.120)")
-    ax.set_title("B) Equidad Exploratoria bajo Umbral Youden", pad=10)
+    ax.set_title("B) Equidad Exploratoria y Mitigación Rural", pad=10)
     ax.grid(axis="y", alpha=0.25, linestyle=":")
     ax.legend(loc="lower right", frameon=True, framealpha=0.95, edgecolor="#CBD5E1", fontsize=8.6)
 

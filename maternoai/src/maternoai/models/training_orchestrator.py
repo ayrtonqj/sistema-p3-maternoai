@@ -45,7 +45,7 @@ MODEL_METADATA = {
     "M2": ("Random Forest Multivariable", "Individual", "Random Forest"),
     "M3": ("XGBoost Classifier", "Individual", "XGBoost"),
     "M4": ("Stacking Ensemble (RF+XGB+LR)", "Híbrido", "Stacking Ensemble"),
-    "M5": ("BayesNet + Gradient Boosting Híbrido", "Híbrido Bayesiano", "OOF BayesNet + HistGB"),
+    "M5": ("Prior empírico bayesiano OOF + HistGB", "Boosting con prior OOF", "OOF Prior + HistGB"),
 }
 
 
