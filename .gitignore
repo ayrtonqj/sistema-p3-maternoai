@@ -1,0 +1,100 @@
+# ==============================================================================
+# MaternoAI (INV-03) — .gitignore para https://github.com/ayrtonqj/sistema-p3-maternoai
+# ==============================================================================
+
+# Python & entornos virtuales
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+venv/
+ENV/
+env/
+
+# Herramientas de prueba, lint y cobertura
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Variables de entorno, secretos y bases de datos locales
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+maternoai/maternoai.db
+
+# Microdatos crudos INEI ENDES, parquets pesados y artefactos binarios >50 MB
+# (Los microdatos oficiales se descargan de https://proyectos.inei.gob.pe/microdatos/)
+maternoai/data/raw/
+maternoai/data/processed/*.parquet
+maternoai/data/synthetic/
+maternoai/models/artifacts/**/*.joblib
+maternoai/models/artifacts/**/*.pkl
+*.zip
+*.pt
+*.pth
+*.onnx
+
+# Otros módulos no pertenecientes a MaternoAI y documentos internos de trabajo
+visionlab/
+run_visionlab.bat
+extracted_docs/
+doc P03/
+PROMPT MAESTRO.docx
+Promtuario-Fase1-Fase7.docx
+ANGELDONES_QUIÑONES_OBSERVACIONES*.docx
+ANGELDONES_QUIÑONES_ARTICULO_ES_NIVEL1.docx
+ANGELDONES_QUIÑONES_ARTICULO_ES_NIVEL2.docx
+ANGELDONES_QUIÑONES_ARTICULO_ES_NIVEL3.docx
+QUIÑONES_JARA_*.docx
+Ecuaciones_Formulas_*.docx
+Tablas_Parametros_*.docx
+*_text.txt
+promptuario_extracted.txt
+
+# Archivos temporales de Microsoft Word, logs y sistema operativo
+~$*.docx
+~$*.xlsx
+~$*.pptx
+*.tmp
+*.bak
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node.js / Frontend
+node_modules/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDEs y editores
+.vscode/
+.idea/
+*.swp
+*.swo

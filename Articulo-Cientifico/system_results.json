@@ -1,0 +1,631 @@
+{
+  "experiment_id": "EXP-20261116-210850-S42",
+  "cohort_stats": {
+    "n_total": 17138,
+    "n_train": 12762,
+    "n_val": 2364,
+    "n_test": 2012,
+    "prev_riesgo": 29.05,
+    "n_riesgo": 4978,
+    "prev_lbw": 6.8,
+    "prev_preterm": 19.98,
+    "prev_cpn_inad": 10.51,
+    "pct_rural": 28.07
+  },
+  "table1": [
+    {
+      "variable": "Edad materna (a\u00f1os), media \u00b1 DE",
+      "total": "30.95 \u00b1 6.99",
+      "vulnerable": "31.15 \u00b1 7.40",
+      "no_vulnerable": "30.87 \u00b1 6.82",
+      "p_value": "0,024"
+    },
+    {
+      "variable": "Altitud residencial (msnm), mediana [RIC]",
+      "total": "437.0 [119.0\u20132700.0]",
+      "vulnerable": "317.0 [98.0\u20132635.2]",
+      "no_vulnerable": "481.0 [137.0\u20132716.0]",
+      "p_value": "< 0,001"
+    },
+    {
+      "variable": "Paridad previa (partos), media \u00b1 DE",
+      "total": "1.33 \u00b1 1.37",
+      "vulnerable": "1.39 \u00b1 1.41",
+      "no_vulnerable": "1.30 \u00b1 1.35",
+      "p_value": "< 0,001"
+    },
+    {
+      "variable": "Controles prenatales (N\u00b0), media \u00b1 DE",
+      "total": "9.18 \u00b1 2.99",
+      "vulnerable": "7.07 \u00b1 3.29",
+      "no_vulnerable": "10.05 \u00b1 2.36",
+      "p_value": "< 0,001"
+    },
+    {
+      "variable": "Semana de primer control, media \u00b1 DE",
+      "total": "10.90 \u00b1 6.65",
+      "vulnerable": "12.93 \u00b1 8.59",
+      "no_vulnerable": "10.07 \u00b1 5.46",
+      "p_value": "< 0,001"
+    },
+    {
+      "variable": "Tiempo de traslado (min), mediana [RIC]",
+      "total": "66.8 [22.0\u2013179.0]",
+      "vulnerable": "53.9 [22.0\u2013168.1]",
+      "no_vulnerable": "73.2 [22.0\u2013184.3]",
+      "p_value": "< 0,001"
+    },
+    {
+      "variable": "\u00c1rea de residencia rural, n (%)",
+      "total": "4.811 (28.1%)",
+      "vulnerable": "1.254 (25.2%)",
+      "no_vulnerable": "3.557 (29.3%)",
+      "p_value": "< 0,001"
+    },
+    {
+      "variable": "Quintil de riqueza inferior (Q1\u2013Q2), n (%)",
+      "total": "9.437 (55.1%)",
+      "vulnerable": "2.599 (52.2%)",
+      "no_vulnerable": "6.838 (56.2%)",
+      "p_value": "< 0,001"
+    },
+    {
+      "variable": "Lengua materna originaria, n (%)",
+      "total": "1.363 (8.0%)",
+      "vulnerable": "388 (7.8%)",
+      "no_vulnerable": "975 (8.0%)",
+      "p_value": "0,645"
+    },
+    {
+      "variable": "Sin servicios b\u00e1sicos en vivienda, n (%)",
+      "total": "7.020 (41.0%)",
+      "vulnerable": "1.992 (40.0%)",
+      "no_vulnerable": "5.028 (41.3%)",
+      "p_value": "0,111"
+    },
+    {
+      "variable": "Anemia gestacional (leve/moderada/severa), n (%)",
+      "total": "7.106 (41.5%)",
+      "vulnerable": "2.219 (44.6%)",
+      "no_vulnerable": "4.887 (40.2%)",
+      "p_value": "< 0,001"
+    },
+    {
+      "variable": "Inicio prenatal tard\u00edo (>14 sem), n (%)",
+      "total": "3.299 (19.2%)",
+      "vulnerable": "1.501 (30.2%)",
+      "no_vulnerable": "1.798 (14.8%)",
+      "p_value": "< 0,001"
+    },
+    {
+      "variable": "Control prenatal inadecuado (<6 CPN), n (%)",
+      "total": "1.802 (10.5%)",
+      "vulnerable": "1.802 (36.2%)",
+      "no_vulnerable": "0 (0.0%)",
+      "p_value": "< 0,001"
+    },
+    {
+      "variable": "Periodo intergen\u00e9sico corto (<24 m), n (%)",
+      "total": "742 (4.3%)",
+      "vulnerable": "293 (5.9%)",
+      "no_vulnerable": "449 (3.7%)",
+      "p_value": "< 0,001"
+    },
+    {
+      "variable": "Antecedente de ces\u00e1rea previa, n (%)",
+      "total": "587 (3.4%)",
+      "vulnerable": "319 (6.4%)",
+      "no_vulnerable": "268 (2.2%)",
+      "p_value": "< 0,001"
+    },
+    {
+      "variable": "Bajo peso al nacer (<2500 g), n (%)",
+      "total": "1.165 (6.8%)",
+      "vulnerable": "1.165 (23.4%)",
+      "no_vulnerable": "0 (0.0%)",
+      "p_value": "< 0,001"
+    },
+    {
+      "variable": "Parto pret\u00e9rmino (<37 sem), n (%)",
+      "total": "3.425 (20.0%)",
+      "vulnerable": "3.425 (68.8%)",
+      "no_vulnerable": "0 (0.0%)",
+      "p_value": "< 0,001"
+    }
+  ],
+  "manifest": {
+    "experiment_id": "EXP-20261116-210850-S42",
+    "status": "COMPLETED",
+    "timestamp_utc": "2026-11-16T21:14:21.286136+00:00",
+    "seed": 42,
+    "dataset_path": "C:\\Users\\HP\\Downloads\\SISTEMA-P03\\maternoai\\data\\processed\\train.parquet",
+    "dataset_sha256": "6caab16afd5f15ce4d65a5999ac5e230cb3a81b912461fa1ce79fed3761d8956",
+    "is_synthetic": false,
+    "n_rows": 17138,
+    "n_train": 12762,
+    "n_val": 2364,
+    "n_test": 2012,
+    "target_col": "riesgo_compuesto",
+    "group_col": "departamento",
+    "imbalance_strategy": "class_weight",
+    "calibration_method": "isotonic",
+    "threshold_criterion": "f2",
+    "champion_code": "M3",
+    "valid_features": [
+      "edad_materna",
+      "area_residencia_rural",
+      "altitud_msnm",
+      "quintil_riqueza",
+      "educacion_num",
+      "lengua_originaria",
+      "paridad_previa",
+      "periodo_intergenesico_meses",
+      "periodo_intergenesico_corto",
+      "antecedente_cesarea",
+      "anemia_gestacional",
+      "numero_controles_total",
+      "semana_primer_control",
+      "inicio_tardio",
+      "distancia_minutos",
+      "vivienda_servicios_basicos",
+      "region_Costa",
+      "region_Sierra",
+      "region_Selva",
+      "region_Lima",
+      "seguro_SIS",
+      "seguro_EsSalud",
+      "seguro_Privado",
+      "seguro_Ninguno"
+    ],
+    "excluded_leakage_features": [
+      "control_inadecuado",
+      "peso_gramos",
+      "bajo_peso_nacer",
+      "edad_gestacional_semanas",
+      "parto_pretermino",
+      "riesgo_compuesto"
+    ],
+    "env": {
+      "python": "3.12.9",
+      "os": "Windows-11-10.0.26300-SP0",
+      "scikit_learn": "1.9.1",
+      "xgboost": "3.4.1",
+      "optuna": "5.1.0"
+    },
+    "results": [
+      {
+        "codigo": "M1",
+        "nombre": "Regresi\u00f3n Log\u00edstica Calibrada",
+        "tipo": "Individual",
+        "algoritmo": "Logistic Regression",
+        "umbral_optimo": 0.14,
+        "precision": 0.4674,
+        "ece": 0.0914,
+        "calibration_slope": 0.4996,
+        "calibration_intercept": -0.3599,
+        "roc_auc_ci95": "[0.7521, 0.7956]",
+        "brier_ci95": "[0.1668, 0.1895]",
+        "disparity_ratio_rural_urbano": 0.9419,
+        "fairness_compliant": true,
+        "tiempo_seg": 8.42,
+        "hiperparametros": {
+          "penalty": "l1",
+          "C": 0.028585493941961918
+        },
+        "cv_summary": {
+          "objective": 0.73616,
+          "roc_auc_mean": 0.79774,
+          "roc_auc_std": 0.01188,
+          "pr_auc_mean": 0.70977,
+          "brier_mean": 0.17939,
+          "train_val_gap": 0.00091
+        },
+        "artefacto_path": "C:\\Users\\HP\\Downloads\\SISTEMA-P03\\maternoai\\models\\artifacts\\EXP-20261116-210850-S42\\m1_model.joblib",
+        "roc_auc": 0.7745,
+        "pr_auc": 0.7108,
+        "sensibilidad": 0.8373,
+        "especificidad": 0.4695,
+        "f1_score": 0.5999,
+        "brier_score": 0.1781,
+        "balanced_accuracy": 0.6534,
+        "delong_p_value": 1.0,
+        "mcnemar_p_value": 1.0,
+        "wilcoxon_p_value": 1.0
+      },
+      {
+        "codigo": "M2",
+        "nombre": "Random Forest Multivariable",
+        "tipo": "Individual",
+        "algoritmo": "Random Forest",
+        "umbral_optimo": 0.11,
+        "precision": 0.372,
+        "ece": 0.0235,
+        "calibration_slope": 0.7679,
+        "calibration_intercept": -0.2355,
+        "roc_auc_ci95": "[0.7758, 0.8157]",
+        "brier_ci95": "[0.1472, 0.1656]",
+        "disparity_ratio_rural_urbano": 0.9474,
+        "fairness_compliant": true,
+        "tiempo_seg": 44.58,
+        "hiperparametros": {
+          "n_estimators": 250,
+          "max_depth": 7,
+          "min_samples_split": 22,
+          "min_samples_leaf": 10,
+          "max_features": "log2",
+          "criterion": "gini"
+        },
+        "cv_summary": {
+          "objective": 0.74673,
+          "roc_auc_mean": 0.79963,
+          "roc_auc_std": 0.01535,
+          "pr_auc_mean": 0.72833,
+          "brier_mean": 0.17387,
+          "train_val_gap": 0.03596
+        },
+        "artefacto_path": "C:\\Users\\HP\\Downloads\\SISTEMA-P03\\maternoai\\models\\artifacts\\EXP-20261116-210850-S42\\m2_model.joblib",
+        "roc_auc": 0.7959,
+        "pr_auc": 0.7379,
+        "sensibilidad": 0.9861,
+        "especificidad": 0.0742,
+        "f1_score": 0.5402,
+        "brier_score": 0.1561,
+        "balanced_accuracy": 0.5302,
+        "delong_p_value": 0.003068,
+        "mcnemar_p_value": 0.0,
+        "wilcoxon_p_value": 0.0
+      },
+      {
+        "codigo": "M3",
+        "nombre": "XGBoost Classifier",
+        "tipo": "Individual",
+        "algoritmo": "XGBoost",
+        "umbral_optimo": 0.14,
+        "precision": 0.4963,
+        "ece": 0.0347,
+        "calibration_slope": 0.5967,
+        "calibration_intercept": -0.2732,
+        "roc_auc_ci95": "[0.7788, 0.8197]",
+        "brier_ci95": "[0.1438, 0.1636]",
+        "disparity_ratio_rural_urbano": 0.9236,
+        "fairness_compliant": true,
+        "tiempo_seg": 33.99,
+        "hiperparametros": {
+          "learning_rate": 0.04855907238699929,
+          "max_depth": 4,
+          "min_child_weight": 20,
+          "subsample": 0.9212964881763901,
+          "colsample_bytree": 0.9788246295474662,
+          "gamma": 3.5793094017105953,
+          "reg_alpha": 0.24637685958997463,
+          "reg_lambda": 11.044206086493416
+        },
+        "cv_summary": {
+          "objective": 0.76477,
+          "roc_auc_mean": 0.81489,
+          "roc_auc_std": 0.01307,
+          "pr_auc_mean": 0.74427,
+          "brier_mean": 0.15374,
+          "train_val_gap": 0.03137
+        },
+        "artefacto_path": "C:\\Users\\HP\\Downloads\\SISTEMA-P03\\maternoai\\models\\artifacts\\EXP-20261116-210850-S42\\m3_model.joblib",
+        "roc_auc": 0.7995,
+        "pr_auc": 0.7495,
+        "sensibilidad": 0.8303,
+        "especificidad": 0.5313,
+        "f1_score": 0.6212,
+        "brier_score": 0.1536,
+        "balanced_accuracy": 0.6808,
+        "delong_p_value": 0.000909,
+        "mcnemar_p_value": 3.8e-05,
+        "wilcoxon_p_value": 0.000918
+      },
+      {
+        "codigo": "M4",
+        "nombre": "Stacking Ensemble (RF+XGB+LR)",
+        "tipo": "H\u00edbrido",
+        "algoritmo": "Stacking Ensemble",
+        "umbral_optimo": 0.14,
+        "precision": 0.4362,
+        "ece": 0.0448,
+        "calibration_slope": 0.5864,
+        "calibration_intercept": -0.3084,
+        "roc_auc_ci95": "[0.7767, 0.8166]",
+        "brier_ci95": "[0.1457, 0.1659]",
+        "disparity_ratio_rural_urbano": 0.9182,
+        "fairness_compliant": true,
+        "tiempo_seg": 204.44,
+        "hiperparametros": {
+          "meta_C": 0.014936568554617643,
+          "passthrough": false
+        },
+        "cv_summary": {
+          "objective": 0.76409,
+          "roc_auc_mean": 0.8134,
+          "roc_auc_std": 0.01316,
+          "pr_auc_mean": 0.74296,
+          "brier_mean": 0.13698,
+          "train_val_gap": 0.02682
+        },
+        "artefacto_path": "C:\\Users\\HP\\Downloads\\SISTEMA-P03\\maternoai\\models\\artifacts\\EXP-20261116-210850-S42\\m4_model.joblib",
+        "roc_auc": 0.7966,
+        "pr_auc": 0.7497,
+        "sensibilidad": 0.9026,
+        "especificidad": 0.3511,
+        "f1_score": 0.5881,
+        "brier_score": 0.1557,
+        "balanced_accuracy": 0.6269,
+        "delong_p_value": 3.7e-05,
+        "mcnemar_p_value": 0.0,
+        "wilcoxon_p_value": 0.000219
+      },
+      {
+        "codigo": "M5",
+        "nombre": "BayesNet + Gradient Boosting H\u00edbrido",
+        "tipo": "H\u00edbrido",
+        "algoritmo": "OOF BayesNet + HistGB",
+        "umbral_optimo": 0.11,
+        "precision": 0.4399,
+        "ece": 0.0398,
+        "calibration_slope": 0.4225,
+        "calibration_intercept": -0.5409,
+        "roc_auc_ci95": "[0.7777, 0.8178]",
+        "brier_ci95": "[0.1454, 0.1659]",
+        "disparity_ratio_rural_urbano": 0.938,
+        "fairness_compliant": true,
+        "tiempo_seg": 31.68,
+        "hiperparametros": {
+          "m_smoothing": 18.413910708400397,
+          "learning_rate": 0.022004527434741072,
+          "max_leaf_nodes": 44,
+          "max_depth": 3,
+          "min_samples_leaf": 24,
+          "l2_regularization": 0.1256277350380703
+        },
+        "cv_summary": {
+          "objective": 0.76475,
+          "roc_auc_mean": 0.81475,
+          "roc_auc_std": 0.01126,
+          "pr_auc_mean": 0.74332,
+          "brier_mean": 0.15378,
+          "train_val_gap": 0.02871
+        },
+        "artefacto_path": "C:\\Users\\HP\\Downloads\\SISTEMA-P03\\maternoai\\models\\artifacts\\EXP-20261116-210850-S42\\m5_model.joblib",
+        "roc_auc": 0.7978,
+        "pr_auc": 0.7454,
+        "sensibilidad": 0.9068,
+        "especificidad": 0.3581,
+        "f1_score": 0.5925,
+        "brier_score": 0.1557,
+        "balanced_accuracy": 0.6324,
+        "delong_p_value": 0.001227,
+        "mcnemar_p_value": 0.0,
+        "wilcoxon_p_value": 0.208681
+      }
+    ],
+    "nested_reports": {}
+  },
+  "table4": [
+    {
+      "codigo": "M1",
+      "brier_score": 0.1781,
+      "ece": 0.0914,
+      "calibration_slope": 0.4996,
+      "calibration_intercept": -0.3599,
+      "delong_vs_m1_p": 1.0,
+      "mcnemar_vs_m1_p": 1.0,
+      "wilcoxon_vs_m1_p": 1.0
+    },
+    {
+      "codigo": "M2",
+      "brier_score": 0.1561,
+      "ece": 0.0235,
+      "calibration_slope": 0.7679,
+      "calibration_intercept": -0.2355,
+      "delong_vs_m1_p": 0.0031,
+      "mcnemar_vs_m1_p": 0.0,
+      "wilcoxon_vs_m1_p": 0.0
+    },
+    {
+      "codigo": "M3",
+      "brier_score": 0.1536,
+      "ece": 0.0347,
+      "calibration_slope": 0.5967,
+      "calibration_intercept": -0.2732,
+      "delong_vs_m1_p": 0.0009,
+      "mcnemar_vs_m1_p": 0.0,
+      "wilcoxon_vs_m1_p": 0.0009
+    },
+    {
+      "codigo": "M4",
+      "brier_score": 0.1557,
+      "ece": 0.0448,
+      "calibration_slope": 0.5864,
+      "calibration_intercept": -0.3084,
+      "delong_vs_m1_p": 0.0,
+      "mcnemar_vs_m1_p": 0.0,
+      "wilcoxon_vs_m1_p": 0.0002
+    },
+    {
+      "codigo": "M5",
+      "brier_score": 0.1557,
+      "ece": 0.0398,
+      "calibration_slope": 0.4225,
+      "calibration_intercept": -0.5409,
+      "delong_vs_m1_p": 0.0012,
+      "mcnemar_vs_m1_p": 0.0,
+      "wilcoxon_vs_m1_p": 0.2087
+    }
+  ],
+  "fairness_global": {
+    "tpr_rural": 0.7708,
+    "tpr_urban": 0.8346,
+    "disparity_ratio_tpr": 0.9236,
+    "statistical_parity_diff": -0.1513,
+    "auc_rural": 0.8003,
+    "auc_urban": 0.8009,
+    "fairness_compliant": true
+  },
+  "fairness_stratified": {
+    "thr_rural": 0.1387,
+    "thr_urbano": 0.1389,
+    "tpr_rural": 0.875,
+    "tpr_urbano": 0.8495,
+    "disparity_ratio": 1.03,
+    "compliant": true
+  },
+  "regional_fairness": [
+    {
+      "region": "Costa",
+      "n_muestras": 558,
+      "prevalencia": 34.23,
+      "roc_auc": 0.7564,
+      "brier_score": 0.17,
+      "sensibilidad": 0.7801
+    },
+    {
+      "region": "Sierra",
+      "n_muestras": 61,
+      "prevalencia": 29.51,
+      "roc_auc": 0.8417,
+      "brier_score": 0.1421,
+      "sensibilidad": 0.8333
+    },
+    {
+      "region": "Lima",
+      "n_muestras": 1393,
+      "prevalencia": 36.61,
+      "roc_auc": 0.8143,
+      "brier_score": 0.1475,
+      "sensibilidad": 0.849
+    }
+  ],
+  "shap_summary": {
+    "dss_share_pct": 85.01,
+    "bio_share_pct": 14.99,
+    "top_features": [
+      {
+        "feature": "numero_controles_total",
+        "mean_abs_shap": 0.17452895429611656,
+        "categoria": "Determinante Social / Acceso"
+      },
+      {
+        "feature": "semana_primer_control",
+        "mean_abs_shap": 0.051735856552220884,
+        "categoria": "Determinante Social / Acceso"
+      },
+      {
+        "feature": "altitud_msnm",
+        "mean_abs_shap": 0.016619540081156972,
+        "categoria": "Determinante Social / Acceso"
+      },
+      {
+        "feature": "edad_materna",
+        "mean_abs_shap": 0.015282518576548035,
+        "categoria": "Cl\u00ednico-Obst\u00e9trica"
+      },
+      {
+        "feature": "periodo_intergenesico_meses",
+        "mean_abs_shap": 0.012449698575464442,
+        "categoria": "Cl\u00ednico-Obst\u00e9trica"
+      },
+      {
+        "feature": "antecedente_cesarea",
+        "mean_abs_shap": 0.012183731350036166,
+        "categoria": "Cl\u00ednico-Obst\u00e9trica"
+      },
+      {
+        "feature": "educacion_num",
+        "mean_abs_shap": 0.012057194501738538,
+        "categoria": "Determinante Social / Acceso"
+      },
+      {
+        "feature": "region_Selva",
+        "mean_abs_shap": 0.008634406306880029,
+        "categoria": "Determinante Social / Acceso"
+      },
+      {
+        "feature": "distancia_minutos",
+        "mean_abs_shap": 0.007592638274634832,
+        "categoria": "Determinante Social / Acceso"
+      },
+      {
+        "feature": "anemia_gestacional",
+        "mean_abs_shap": 0.00757924360701176,
+        "categoria": "Cl\u00ednico-Obst\u00e9trica"
+      },
+      {
+        "feature": "quintil_riqueza",
+        "mean_abs_shap": 0.005428876200920857,
+        "categoria": "Determinante Social / Acceso"
+      },
+      {
+        "feature": "seguro_SIS",
+        "mean_abs_shap": 0.0037928951589389116,
+        "categoria": "Determinante Social / Acceso"
+      }
+    ]
+  },
+  "figure_checks": {
+    "figura1_marco_metodologico.png": {
+      "size_px": [
+        7370,
+        2799
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ]
+    },
+    "figura2_curvas_roc.png": {
+      "size_px": [
+        3921,
+        3173
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ]
+    },
+    "figura3_curvas_pr.png": {
+      "size_px": [
+        6856,
+        2948
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ]
+    },
+    "figura4_curvas_dca.png": {
+      "size_px": [
+        4094,
+        2996
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ]
+    },
+    "figura5_importancia_shap.png": {
+      "size_px": [
+        5347,
+        3085
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ]
+    },
+    "figura6_disparidad_territorial.png": {
+      "size_px": [
+        7408,
+        3668
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ]
+    }
+  }
+}

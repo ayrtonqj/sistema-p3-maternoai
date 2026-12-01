@@ -1,0 +1,74 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: maternoai_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-materno_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-materno_pass_2026}
+      POSTGRES_DB: ${POSTGRES_DB:-maternoaidb}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./src/maternoai/db/ddl.sql:/docker-entrypoint-initdb.d/01_ddl.sql:ro
+      - ./src/maternoai/db/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-materno_user} -d ${POSTGRES_DB:-maternoaidb}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    container_name: maternoai_streamlit
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-materno_user}:${POSTGRES_PASSWORD:-materno_pass_2026}@db:5432/${POSTGRES_DB:-maternoaidb}
+      MATERNOAI_SEED: 42
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./models/artifacts:/app/models/artifacts
+      - ./reports:/app/reports
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: maternoai_fastapi
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-materno_user}:${POSTGRES_PASSWORD:-materno_pass_2026}@db:5432/${POSTGRES_DB:-maternoaidb}
+      MATERNOAI_SEED: 42
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./models/artifacts:/app/models/artifacts
+      - ./reports:/app/reports
+
+  frontend:
+    build:
+      context: ./app/frontend
+      dockerfile: Dockerfile
+    container_name: maternoai_react
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "5173:80"
+
+volumes:
+  postgres_data:

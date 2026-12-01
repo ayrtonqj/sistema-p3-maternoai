@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "MaternoAI (INV-03): Predicción con control de fuga temporal de morbilidad neonatal y acceso prenatal inadecuado sobre ENDES 2024"
+message: "Si utiliza este software o los scripts experimentales, por favor cite el proyecto MaternoAI (INV-03)."
+type: software
+license: MIT
+repository-code: "https://github.com/ayrtonqj/sistema-p3-maternoai"
+authors:
+  - family-names: Quiñones Jara
+    given-names: Ayrton Eduardo Wilfredo
+    orcid: "https://orcid.org/0009-0004-5078-9131"
+  - family-names: Angeldones Mendoza
+    given-names: Hendry Josue
+    orcid: "https://orcid.org/0009-0003-7267-5779"
+  - family-names: Santos Fernández
+    given-names: Juan Pedro
+    orcid: "https://orcid.org/0000-0002-8882-9256"
+    affiliation: "Universidad Nacional de Trujillo, Departamento de Ingeniería de Sistemas"
+keywords:
+  - machine learning
+  - maternal health
+  - neonatal morbidity
+  - ENDES 2024
+  - TRIPOD+AI
+  - algorithmic fairness
