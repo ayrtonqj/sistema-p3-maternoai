@@ -149,8 +149,8 @@ def draw_fig1():
         35,
         46.5,
         25,
-        "4. Benchmarking M1–M3, M5 (Prior OOF+HistGB) y Ablación",
-        "Preprocesamiento robusto intrapliegue + Optuna (30/50 ensayos)\n"
+        "4. Benchmarking M1–M5 (M5: Prior OOF+HistGB) y Ablación",
+        "Preprocesamiento robusto intrapliegue + Optuna TPE (20/50 ensayos)\n"
         "Calibración sigmoide Platt sobre crudos Train-OOF (5 pliegues)\n"
         "Ablación estricta M5 vs. HistGB solo (neutral en X_ent)\n"
         "Selección (Score_val) y umbrales Youden/F2 exclusivos en Val",
@@ -406,6 +406,13 @@ def main():
         [r["mean_abs_shap"] for r in tb_top],
         color=["#B91C1C" if r["feature"] == "anemia_gestacional_diag" else ("#0072B2" if "DSS" in r["cat"] else "#009E73") for r in tb_top],
     )
+    from matplotlib.patches import Patch
+    legend_b = [
+        Patch(facecolor="#B91C1C", label="Proxy contacto t1 (anemia)"),
+        Patch(facecolor="#0072B2", label="DSS / Territorial (39,6 %)"),
+        Patch(facecolor="#009E73", label="Clínico-Obstétricas basales"),
+    ]
+    ax2.legend(handles=legend_b, loc="lower right", frameon=True, fontsize=7.5)
     ax2.set_title("B) Tarea B (M5 en t1, 25 ent.): Descomposición SHAP\n(Rojo = anemia_gestacional_diag, proxy retrospectivo de contacto)")
     ax2.set_xlabel("Impacto medio absoluto |SHAP| en predict_proba")
     ax2.grid(axis="x", alpha=0.25)
@@ -415,37 +422,29 @@ def main():
 
     # --- FIGURA 6: TERRITORIAL & LEVELING DOWN ---
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 5.2))
-    # Panel A: W-AUC subgrupos de Tabla 8 (M2 Tarea A y M5 X_ent Tarea B)
-    sub_labels = ["Rural\n(n=735)", "Urbano\n(n=2.385)", "Costa\n(n=1.227)", "Sierra\n(n=820)", "Selva\n(n=451)", "Lima\n(n=622)", "Lengua orig.\n(n=341)", "Q1-Q2\n(n=1.419)"]
-    # Cargar datos exactos de nivel3 fairness_youden (M2)
-    n3 = json.loads((repo_root / "Articulo-Cientifico" / "system_results_nivel3.json").read_text(encoding="utf-8"))
-    fa_m2 = n3["task_a"]["fairness_youden"]
-    # extraer exacto de M2 (fair_a usa M2 en n7 o n3)
-    w_a = [
-        fa_m2["rural"]["w_auc"],
-        fa_m2["urban"]["w_auc"],
-        fa_m2["regions"]["Costa"]["w_auc"],
-        fa_m2["regions"]["Sierra"]["w_auc"],
-        fa_m2["regions"]["Selva"]["w_auc"],
-        fa_m2["regions"]["Lima"]["w_auc"],
-        fa_m2["lang_orig"]["w_auc"],
-        fa_m2["wealth_q12"]["w_auc"],
+    # Panel A: W-AUC subgrupos directamente de n6 stratified_cluster_fairness (100 % idéntico a Tabla 8)
+    n6 = json.loads((repo_root / "Articulo-Cientifico" / "system_results_nivel6.json").read_text(encoding="utf-8"))
+    sf_m2 = n6["stratified_cluster_fairness"]["task_a"]
+    sm_m2 = n6["stratified_cluster_models"]["task_a"]["M2"]
+    sub_entries = [
+        ("Rural", sf_m2["rural"]),
+        ("Urbano", sf_m2["urban"]),
+        ("Costa", sf_m2["regions"]["Costa"]),
+        ("Sierra", sf_m2["regions"]["Sierra"]),
+        ("Selva", sf_m2["regions"]["Selva"]),
+        ("Lima", sf_m2["regions"]["Lima"]),
+        ("Lengua orig.", sf_m2["lang_orig"]),
+        ("Q1-Q2", sf_m2["wealth_q12"]),
     ]
-    lo_a = [x[0] for x in [
-        fa_m2["rural"]["w_auc_ci95"], fa_m2["urban"]["w_auc_ci95"], fa_m2["regions"]["Costa"]["w_auc_ci95"],
-        fa_m2["regions"]["Sierra"]["w_auc_ci95"], fa_m2["regions"]["Selva"]["w_auc_ci95"], fa_m2["regions"]["Lima"]["w_auc_ci95"],
-        fa_m2["lang_orig"]["w_auc_ci95"], fa_m2["wealth_q12"]["w_auc_ci95"],
-    ]]
-    hi_a = [x[1] for x in [
-        fa_m2["rural"]["w_auc_ci95"], fa_m2["urban"]["w_auc_ci95"], fa_m2["regions"]["Costa"]["w_auc_ci95"],
-        fa_m2["regions"]["Sierra"]["w_auc_ci95"], fa_m2["regions"]["Selva"]["w_auc_ci95"], fa_m2["regions"]["Lima"]["w_auc_ci95"],
-        fa_m2["lang_orig"]["w_auc_ci95"], fa_m2["wealth_q12"]["w_auc_ci95"],
-    ]]
+    sub_labels = [f"{lbl}\n(n={s['n']:,})".replace(",", ".") for lbl, s in sub_entries]
+    w_a = [s["w_auc"] for _, s in sub_entries]
+    lo_a = [s["w_auc_ci95_strat"][0] for _, s in sub_entries]
+    hi_a = [s["w_auc_ci95_strat"][1] for _, s in sub_entries]
     xp = np.arange(len(sub_labels))
     yerr_a = [np.array(w_a) - np.array(lo_a), np.array(hi_a) - np.array(w_a)]
     ax1.errorbar(xp, w_a, yerr=yerr_a, fmt="o-", color="#0072B2", lw=1.8, capsize=4, label="Tarea A — M2 (W-AUC e IC 95 %)")
     ax1.axhline(0.50, color="gray", ls="--", lw=0.9, label="Azar (0,500)")
-    ax1.axhline(0.6214, color="#0072B2", ls=":", lw=1.0, alpha=0.7, label="Global Prueba M2 (W-AUC = 0,621)")
+    ax1.axhline(sm_m2["w_auc"], color="#0072B2", ls=":", lw=1.1, alpha=0.8, label=f"Global Prueba M2 (W-AUC = {fmt_es(sm_m2['w_auc'])})")
     ax1.set_xticks(xp)
     ax1.set_xticklabels(sub_labels, rotation=22, ha="right", fontsize=8.0)
     ax1.set_ylim(0.42, 0.78)
