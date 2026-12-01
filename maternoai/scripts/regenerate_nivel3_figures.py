@@ -66,68 +66,68 @@ FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def fig1_framework(n3: dict):
-    fig, ax = plt.subplots(figsize=(12.2, 5.7), dpi=600)
-    ax.set_xlim(0, 12.2)
-    ax.set_ylim(0, 5.7)
+    fig, ax = plt.subplots(figsize=(12.6, 6.1), dpi=600)
+    ax.set_xlim(0, 12.6)
+    ax.set_ylim(0, 6.1)
     ax.axis("off")
 
     ax.text(
-        6.1, 5.38,
-        "Flujo Metodológico con Control de Fuga Temporal: MaternoAI (ENDES 2024; TRIPOD+AI / PROBAST+AI)",
-        ha="center", va="center", fontsize=12.8, fontweight="bold", color="#0F172A",
+        6.3, 5.76,
+        "Flujo Metodológico: MaternoAI (ENDES 2024; TRIPOD+AI / PROBAST+AI)",
+        ha="center", va="center", fontsize=13.0, fontweight="bold", color="#0F172A",
     )
 
     boxes = [
-        (0.25, 2.75, 2.65, 2.15, "#EFF6FF", "#2563EB",
-         "1. Cohorte INEI ENDES 2024\n(N = 17.138 díadas; MIDX = 1)",
-         "• 25 dptos. · 4 macro-regiones\n• Exclusión M14, M13, HA57\n• t₀ gestacional (25 pred.)\n• Sensib. t₀ estricto (22 pred.)\n• Pesos V005 + PSU V021"),
-        (3.25, 2.75, 2.70, 2.15, "#ECFDF5", "#059669",
+        (0.20, 2.95, 2.80, 2.35, "#EFF6FF", "#2563EB",
+         "1. Cohorte INEI ENDES 2024\n(17.608 → 17.138 díadas)",
+         "• Exclusiones: 456 peso + 14 CPN\n• Exclusión M14, M13, HA57\n• Esc. t₀ basal entrevista (22)\n• Esc. t₁ +3 gestacionales (25)\n• Pesos V005 + PSU V021"),
+        (3.32, 2.95, 2.80, 2.35, "#ECFDF5", "#059669",
          "2. Partición Geográfica\n(Sin solapamiento dptal.)",
-         "• Train: 16 dptos. (n = 11.558)\n• Validación: 4 dptos. (n = 2.460)\n• Test ciego: 5 dptos. (n = 3.120)\n  (Costa, Sierra, Selva y Lima)\n• Geo-CV 5-Fold (25 dptos.)"),
-        (6.30, 2.75, 2.65, 2.15, "#FEF3C7", "#D97706",
+         "• Train: 16 dptos. (n = 11.558)\n• Validación: 4 dptos. (n = 2.460)\n• Test: 5 dptos. (n = 3.120)\n  (Amaz., Areq., Call., Ica, Puno)\n• IECV 5-Fold (25 dptos.)"),
+        (6.44, 2.95, 2.80, 2.35, "#FEF3C7", "#D97706",
          "3. Modelado y Calibración\n(Optuna TPE · 20 trials)",
-         "• M1 (LR), M2 (RF), M3 (XGB)\n• M4 (Stack), M5 (BN+HistGB)\n• Imputación por pliegue (NaN)\n• Platt Scaling en Train-OOF\n• Ablación formal M5 vs HistGB"),
-        (9.30, 2.75, 2.65, 2.15, "#FEF2F2", "#DC2626",
-         "4. Selección Val → Test\n(Umbrales y Auditoría Q1)",
-         "• Campeón elegido en Valid.\n• Umbral Youden J (principal),\n  Top-30 % vigilancia y F2\n• DeLong / McNemar (Holm)\n• DCA, SHAP y equidad integral"),
+         "• M1 (LR), M2 (RF), M3 (XGB)\n• M4 (Stack), M5 (Prior+HistGB)\n• Imputación por pliegue (NaN)\n• Platt Scaling en Train-OOF\n• Ablación M5 vs HistGB solo"),
+        (9.56, 2.95, 2.80, 2.35, "#FEF2F2", "#DC2626",
+         "4. Validación → Test\n(Umbrales y Auditoría)",
+         "• Selección por Score en Valid.\n• Umbral Youden J (principal),\n  Top-30 % y F2 (Anexo B)\n• DeLong / McNemar (Holm)\n• DCA exploratorio, SHAP y equidad"),
     ]
     for x, y, w, h, fc, ec, title, body in boxes:
         rect = patches.FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.08,rounding_size=0.14",
                                       facecolor=fc, edgecolor=ec, linewidth=1.8)
         ax.add_patch(rect)
-        ax.text(x + w / 2, y + h - 0.36, title, ha="center", va="center", fontsize=10.3, fontweight="bold", color="#0F172A")
-        ax.text(x + 0.12, y + h - 0.80, body, ha="left", va="top", fontsize=9.1, color="#1E293B", linespacing=1.35)
+        ax.text(x + w / 2, y + h - 0.38, title, ha="center", va="center", fontsize=10.2, fontweight="bold", color="#0F172A")
+        ax.text(x + 0.14, y + h - 0.85, body, ha="left", va="top", fontsize=9.0, color="#1E293B", linespacing=1.38)
 
-    for x0, x1 in [(2.93, 3.22), (5.98, 6.27), (8.98, 9.27)]:
-        ax.annotate("", xy=(x1, 3.82), xytext=(x0, 3.82),
+    for x0, x1 in [(3.03, 3.29), (6.15, 6.41), (9.27, 9.53)]:
+        ax.annotate("", xy=(x1, 4.12), xytext=(x0, 4.12),
                     arrowprops=dict(arrowstyle="-|>,head_width=0.32,head_length=0.4", color="#334155", lw=2.0))
 
     # Bottom dual-task summary bar
-    rect_a = patches.FancyBboxPatch((0.25, 0.35), 5.65, 1.95, boxstyle="round,pad=0.08,rounding_size=0.14",
+    rect_a = patches.FancyBboxPatch((0.20, 0.30), 5.95, 2.15, boxstyle="round,pad=0.08,rounding_size=0.14",
                                     facecolor="#F8FAFC", edgecolor="#0F766E", linewidth=1.6)
     ax.add_patch(rect_a)
-    ax.text(3.07, 2.02, "Tarea A — Morbilidad Neonatal (prev. 22,31 %)", ha="center", va="center",
-            fontsize=10.6, fontweight="bold", color="#0F766E")
-    ax.text(0.45, 1.68,
-            "• BPN (<2.500 g) o Pretérmino (<37 sem); Test n = 3.120\n"
-            "• Campeón Val: M2 (Val AUC = 0,5746 → Test AUC = 0,6280; W = 0,6334)\n"
-            "• Youden (0,26): Sens = 0,431 | Espec = 0,736 | Alertas = 30,2 %\n"
-            "• Sensib. t₀ estricto (22 pred.): M2 = 0,6259 (p = 0,294) · Geo-CV M3 = 0,606",
-            ha="left", va="top", fontsize=9.2, color="#1E293B", linespacing=1.38)
+    ax.text(3.17, 2.18, "Tarea A — Desenlace Neonatal Adverso Compuesto (22,31 %)", ha="center", va="center",
+            fontsize=10.4, fontweight="bold", color="#0F766E")
+    ax.text(0.40, 1.82,
+            "• BPN (<2.500 g) o Pretérmino (Q220A <9 m); Test n = 3.120\n"
+            "• Ref. Val: M2 (Val AUC = 0,5746 → Test = 0,6280); M3 Test = 0,6301\n"
+            "• Youden (0,26): Sens = 0,431 | Espec = 0,736 | VPP = 0,319\n"
+            "• Esc. t₀ (22 pred.): M2 = 0,6259 (p = 0,294) · IECV M3 = 0,606",
+            ha="left", va="top", fontsize=9.1, color="#1E293B", linespacing=1.40)
 
-    rect_b = patches.FancyBboxPatch((6.25, 0.35), 5.70, 1.95, boxstyle="round,pad=0.08,rounding_size=0.14",
+    rect_b = patches.FancyBboxPatch((6.40, 0.30), 5.96, 2.15, boxstyle="round,pad=0.08,rounding_size=0.14",
                                     facecolor="#F8FAFC", edgecolor="#B91C1C", linewidth=1.6)
     ax.add_patch(rect_b)
-    ax.text(9.10, 2.02, "Tarea B — Acceso Prenatal Inadecuado (<6 CPN; 10,51 %)", ha="center", va="center",
-            fontsize=10.6, fontweight="bold", color="#B91C1C")
-    ax.text(6.45, 1.68,
-            "• Desenlace independiente de acceso sin variables CPN en X; Test n = 3.120\n"
-            "• Campeón Val: M5 (Val AUC = 0,6355 → Test AUC = 0,6522; Selva = 0,7431)\n"
-            "• Youden (0,10): Sens = 0,494 | Espec = 0,716 | DR rural-urb = 1,017\n"
-            "• Ablación Test neutra (p = 0,445); Geo-CV 5-Fold M5 = 0,655 ± 0,017",
-            ha="left", va="top", fontsize=9.2, color="#1E293B", linespacing=1.38)
+    ax.text(9.38, 2.18, "Tarea B — Control Prenatal Insuficiente (<6 CPN; 10,51 %)", ha="center", va="center",
+            fontsize=10.4, fontweight="bold", color="#B91C1C")
+    ax.text(6.60, 1.82,
+            "• Primario t₀ (22 pred.): M5 = 0,5975 | M3 = 0,5974 (sin anemia)\n"
+            "• Extendido t₁ (25 pred.): M5 = 0,6522 (ablación sin anemia: −0,040)\n"
+            "• Ablación Test: HistGB solo 0,6551 vs M5 0,6522 (p = 0,445)\n"
+            "• Youden (0,10): Sens = 0,494 | Espec = 0,716 | VPP = 0,199",
+            ha="left", va="top", fontsize=9.1, color="#1E293B", linespacing=1.40)
 
-    fig.tight_layout(pad=0.3)
+    fig.tight_layout(pad=0.35)
     fig.savefig(FIG_DIR / "figura1_marco_metodologico.png", dpi=600, bbox_inches="tight")
     plt.close(fig)
 
@@ -247,7 +247,7 @@ def fig4_dca(y_a, probs_a, y_b, probs_b):
 
 
 def fig5_shap(n2):
-    fig, axes = plt.subplots(1, 2, figsize=(12.2, 5.2), dpi=600)
+    fig, axes = plt.subplots(1, 2, figsize=(13.6, 5.4), dpi=600)
     labels_map = {
         "region_Selva": "Región Selva",
         "altitud_msnm": "Altitud residencial (msnm)",
@@ -295,8 +295,8 @@ def fig5_shap(n2):
     # Shared legend
     p1 = patches.Patch(color="#0D9488", label="Determinantes sociales / territoriales")
     p2 = patches.Patch(color="#4F46E5", label="Antecedentes clínico-obstétricos (*sensibilidad t₀)")
-    fig.legend(handles=[p1, p2], loc="lower center", ncol=2, frameon=True, edgecolor="#CBD5E1", bbox_to_anchor=(0.5, -0.04))
-    fig.tight_layout(w_pad=2.5)
+    fig.legend(handles=[p1, p2], loc="lower center", ncol=2, frameon=True, edgecolor="#CBD5E1", bbox_to_anchor=(0.5, -0.05))
+    fig.tight_layout(w_pad=4.2)
     fig.savefig(FIG_DIR / "figura5_importancia_shap.png", dpi=600, bbox_inches="tight")
     plt.close(fig)
 
