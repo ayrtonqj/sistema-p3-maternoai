@@ -73,23 +73,23 @@ def fig1_framework(n3: dict):
 
     ax.text(
         6.3, 5.76,
-        "Flujo Metodológico: MaternoAI (ENDES 2024; TRIPOD+AI / PROBAST+AI)",
-        ha="center", va="center", fontsize=13.0, fontweight="bold", color="#0F172A",
+        "Flujo Metodológico de Clasificación Retrospectiva: MaternoAI (ENDES 2024; TRIPOD+AI / PROBAST+AI)",
+        ha="center", va="center", fontsize=12.4, fontweight="bold", color="#0F172A",
     )
 
     boxes = [
         (0.20, 2.95, 2.80, 2.35, "#EFF6FF", "#2563EB",
          "1. Cohorte INEI ENDES 2024\n(17.608 → 17.138 díadas)",
-         "• Exclusiones: 456 peso + 14 CPN\n• Exclusión M14, M13, HA57\n• Esc. t₀ basal entrevista (22)\n• Esc. t₁ +3 gestacionales (25)\n• Pesos V005 + PSU V021"),
+         "• Exclusiones: 456 peso + 14 CPN\n• Exclusión M14, M13, HA57\n• t₀ basal (22; +sens. edad conc.)\n• t₁ +3 gestacionales (25)\n• Diseño V022 × V021 × V005"),
         (3.32, 2.95, 2.80, 2.35, "#ECFDF5", "#059669",
          "2. Partición Geográfica\n(Sin solapamiento dptal.)",
          "• Train: 16 dptos. (n = 11.558)\n• Validación: 4 dptos. (n = 2.460)\n• Test: 5 dptos. (n = 3.120)\n  (Amaz., Areq., Call., Ica, Puno)\n• IECV 5-Fold (25 dptos.)"),
         (6.44, 2.95, 2.80, 2.35, "#FEF3C7", "#D97706",
          "3. Modelado y Calibración\n(Optuna TPE · 20 trials)",
-         "• M1 (LR), M2 (RF), M3 (XGB)\n• M4 (Stack), M5 (Prior+HistGB)\n• Imputación por pliegue (NaN)\n• Platt Scaling en Train-OOF\n• Ablación M5 vs HistGB solo"),
+         "• M1 (LR), M2 (RF), M3 (XGB)\n• M4 (Stack), M5 (Prior+HGB)\n• Imputación por pliegue (NaN)\n• Platt Scaling en Train-OOF\n• Ablación M5 vs HistGB solo"),
         (9.56, 2.95, 2.80, 2.35, "#FEF2F2", "#DC2626",
          "4. Validación → Test\n(Umbrales y Auditoría)",
-         "• Selección por Score en Valid.\n• Umbral Youden J (principal),\n  Top-30 % y F2 (Anexo B)\n• DeLong / McNemar (Holm)\n• DCA exploratorio, SHAP y equidad"),
+         "• Selección por Score en Valid.\n• Umbral Youden J (principal),\n  Top-30 % y F2 (Anexo B)\n• Bootstrap V022×V021 / DeLong\n• DCA explor., SHAP y equidad"),
     ]
     for x, y, w, h, fc, ec, title, body in boxes:
         rect = patches.FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.08,rounding_size=0.14",
@@ -107,25 +107,25 @@ def fig1_framework(n3: dict):
                                     facecolor="#F8FAFC", edgecolor="#0F766E", linewidth=1.6)
     ax.add_patch(rect_a)
     ax.text(3.17, 2.18, "Tarea A — Desenlace Neonatal Adverso Compuesto (22,31 %)", ha="center", va="center",
-            fontsize=10.4, fontweight="bold", color="#0F766E")
+            fontsize=10.3, fontweight="bold", color="#0F766E")
     ax.text(0.40, 1.82,
             "• BPN (<2.500 g) o Pretérmino (Q220A <9 m); Test n = 3.120\n"
-            "• Ref. Val: M2 (Val AUC = 0,5746 → Test = 0,6280); M3 Test = 0,6301\n"
+            "• Ref. Val: M2 (Val = 0,5746 → Test = 0,6280); M3 Test = 0,6301\n"
             "• Youden (0,26): Sens = 0,431 | Espec = 0,736 | VPP = 0,319\n"
-            "• Esc. t₀ (22 pred.): M2 = 0,6259 (p = 0,294) · IECV M3 = 0,606",
-            ha="left", va="top", fontsize=9.1, color="#1E293B", linespacing=1.40)
+            "• t₀ (22): V012 0,6259 vs conc. 0,6241 (p = 0,442) · IECV M3 0,606",
+            ha="left", va="top", fontsize=8.9, color="#1E293B", linespacing=1.40)
 
     rect_b = patches.FancyBboxPatch((6.40, 0.30), 5.96, 2.15, boxstyle="round,pad=0.08,rounding_size=0.14",
                                     facecolor="#F8FAFC", edgecolor="#B91C1C", linewidth=1.6)
     ax.add_patch(rect_b)
     ax.text(9.38, 2.18, "Tarea B — Control Prenatal Insuficiente (<6 CPN; 10,51 %)", ha="center", va="center",
-            fontsize=10.4, fontweight="bold", color="#B91C1C")
+            fontsize=10.3, fontweight="bold", color="#B91C1C")
     ax.text(6.60, 1.82,
-            "• Primario t₀ (22 pred.): M5 = 0,5975 | M3 = 0,5974 (sin anemia)\n"
-            "• Extendido t₁ (25 pred.): M5 = 0,6522 (ablación sin anemia: −0,040)\n"
-            "• Ablación Test: HistGB solo 0,6551 vs M5 0,6522 (p = 0,445)\n"
-            "• Youden (0,10): Sens = 0,494 | Espec = 0,716 | VPP = 0,199",
-            ha="left", va="top", fontsize=9.1, color="#1E293B", linespacing=1.40)
+            "• Primario t₀ (22 pred.): M5 = 0,5975 (conc.: 0,5984; p = 0,880)\n"
+            "• Extendido t₁ (25 pred.): M5 = 0,6522 (sin anemia: −0,040; p = 0,0002)\n"
+            "• Ablación Test t₁: HistGB solo 0,6551 vs M5 0,6522 (p = 0,445)\n"
+            "• Youden t₀ (0,09): Sens 0,648, VPP 0,155 | t₁ (0,10): Sens 0,494, VPP 0,199",
+            ha="left", va="top", fontsize=8.7, color="#1E293B", linespacing=1.40)
 
     fig.tight_layout(pad=0.35)
     fig.savefig(FIG_DIR / "figura1_marco_metodologico.png", dpi=600, bbox_inches="tight")
@@ -135,10 +135,10 @@ def fig1_framework(n3: dict):
 def fig2_roc(y_a, probs_a, y_b, probs_b, n2, n3):
     fig, axes = plt.subplots(1, 2, figsize=(11.8, 5.0), dpi=600)
     for ax, y, probs, title, res_list, gcv in [
-        (axes[0], y_a, probs_a, "A) Morbilidad Neonatal (Test n = 3.120)",
+        (axes[0], y_a, probs_a, "A) Desenlace Neonatal Compuesto (Test n = 3.120)",
          {r["codigo"]: r for r in n2["task_a_morbilidad"]["manifest"]["results"]},
          n3["task_a"]["geo_cv_5fold"]["summary"]),
-        (axes[1], y_b, probs_b, "B) Control Prenatal Inadecuado <6 (Test n = 3.120)",
+        (axes[1], y_b, probs_b, "B) Control Prenatal Insuficiente <6 (t₁; Test n = 3.120)",
          {r["codigo"]: r for r in n2["task_b_acceso_cpn"]["manifest"]["results"]},
          n3["task_b"]["geo_cv_5fold"]["summary"]),
     ]:
@@ -174,7 +174,7 @@ def fig3_pr_cal(y_a, probs_a, n2):
         ap = res_a[c]["pr_auc"]
         lw = 2.5 if c in {"M2", "M3"} else 1.8
         ax.plot(rec, prec, color=MODEL_COLORS[c], lw=lw, label=f"{c} (PR-AUC = {ap:.4f})".replace(".", ","))
-    ax.set_title("A) Curvas Precisión–Exhaustividad (Morbilidad Neonatal)", pad=10)
+    ax.set_title("A) Precisión–Exhaustividad (Desenlace Neonatal Compuesto)", pad=10)
     ax.set_xlabel("Sensibilidad (Exhaustividad)")
     ax.set_ylabel("Precisión (Valor Predictivo Positivo)")
     ax.set_xlim(0.0, 1.02)
@@ -201,7 +201,7 @@ def fig3_pr_cal(y_a, probs_a, n2):
                 label=f"{c} (ECE = {ece:.4f})".replace(".", ","))
     ax.set_title("B) Calibración Platt Train-OOF en Deciles (Test n = 3.120)", pad=10)
     ax.set_xlabel("Probabilidad Media Predicha")
-    ax.set_ylabel("Proporción Observada de Morbilidad")
+    ax.set_ylabel("Proporción Observada del Desenlace")
     ax.set_xlim(0.08, 0.52)
     ax.set_ylim(0.08, 0.52)
     ax.grid(alpha=0.25, linestyle=":")
@@ -215,13 +215,13 @@ def fig3_pr_cal(y_a, probs_a, n2):
 def fig4_dca(y_a, probs_a, y_b, probs_b):
     fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.9), dpi=600)
     for ax, y, probs, title, ymax in [
-        (axes[0], y_a, probs_a, "A) DCA — Morbilidad Neonatal (Test n = 3.120)", 0.24),
-        (axes[1], y_b, probs_b, "B) DCA — Acceso Prenatal Inadecuado <6 CPN", 0.14),
+        (axes[0], y_a, probs_a, "A) DCA Exploratorio — Desenlace Neonatal (Test n = 3.120)", 0.24),
+        (axes[1], y_b, probs_b, "B) DCA Exploratorio — CPN Insuficiente <6 (t₁)", 0.14),
     ]:
         thrs = np.linspace(0.05, 0.45, 81)
         prev = float(y.mean())
         nb_all = prev - (1.0 - prev) * (thrs / (1.0 - thrs))
-        ax.axvspan(0.15, 0.35, color="#FEF3C7", alpha=0.45, label="Banda operativa [0,15–0,35]")
+        ax.axvspan(0.15, 0.35, color="#FEF3C7", alpha=0.45, label="Banda ilustrativa [0,15–0,35]")
         ax.plot(thrs, nb_all, "--", color="#475569", lw=1.6, label="Intervenir a todas")
         ax.axhline(0.0, ls=":", color="#94A3B8", lw=1.4, label="No intervenir")
         for c in ["M1", "M2", "M3", "M4", "M5"]:
@@ -231,11 +231,11 @@ def fig4_dca(y_a, probs_a, y_b, probs_b):
                 tp = ((pred == 1) & (y == 1)).sum()
                 fp = ((pred == 1) & (y == 0)).sum()
                 nbs.append((tp / len(y)) - (fp / len(y)) * (pt / (1.0 - pt)))
-            lw = 2.5 if (c in {"M2", "M3"} and "Morbilidad" in title) or (c == "M5" and "CPN" in title) else 1.7
+            lw = 2.5 if (c in {"M2", "M3"} and "Neonatal" in title) or (c == "M5" and "CPN" in title) else 1.7
             ax.plot(thrs, nbs, color=MODEL_COLORS[c], lw=lw, label=c)
         ax.set_title(title, pad=10)
         ax.set_xlabel("Umbral de Probabilidad de Decisión ($p_t$)")
-        ax.set_ylabel("Beneficio Neto Clínico")
+        ax.set_ylabel("Beneficio Neto Estadístico")
         ax.set_xlim(0.05, 0.45)
         ax.set_ylim(-0.02, ymax)
         ax.grid(alpha=0.25, linestyle=":")
@@ -276,8 +276,8 @@ def fig5_shap(n2):
                "vivienda_servicios_basicos", "seguro_SIS", "lengua_originaria"}
 
     for ax, top_list, title in [
-        (axes[0], n2["task_a_morbilidad"]["shap"]["top"][:10], "A) |SHAP| Morbilidad Neonatal (M2; asociativo)"),
-        (axes[1], n2["task_b_acceso_cpn"]["shap"]["top"][:10], "B) |SHAP| Acceso Inadecuado <6 CPN (M5; asociativo)"),
+        (axes[0], n2["task_a_morbilidad"]["shap"]["top"][:10], "A) |SHAP| Desenlace Neonatal (M2 t₁; asociativo)"),
+        (axes[1], n2["task_b_acceso_cpn"]["shap"]["top"][:10], "B) |SHAP| Control Prenatal <6 CPN (M5 t₁; asociativo)"),
     ]:
         items = list(reversed(top_list))
         names = [labels_map.get(x["feature"], x["feature"]) for x in items]
@@ -294,7 +294,7 @@ def fig5_shap(n2):
 
     # Shared legend
     p1 = patches.Patch(color="#0D9488", label="Determinantes sociales / territoriales")
-    p2 = patches.Patch(color="#4F46E5", label="Antecedentes clínico-obstétricos (*sensibilidad t₀)")
+    p2 = patches.Patch(color="#4F46E5", label="Antecedentes clínico-obstétricos (*variables gestacionales t₁)")
     fig.legend(handles=[p1, p2], loc="lower center", ncol=2, frameon=True, edgecolor="#CBD5E1", bbox_to_anchor=(0.5, -0.05))
     fig.tight_layout(w_pad=4.2)
     fig.savefig(FIG_DIR / "figura5_importancia_shap.png", dpi=600, bbox_inches="tight")
@@ -304,10 +304,10 @@ def fig5_shap(n2):
 def fig6_geo_and_fairness(n3):
     fig, axes = plt.subplots(1, 2, figsize=(12.2, 5.4), dpi=600)
 
-    # Panel A: 5-Fold Geographic External CV across all 25 Peruvian departments (Task A & Task B)
+    # Panel A: 5-Fold Geographic IECV across all 25 Peruvian departments (Task A & Task B)
     ax = axes[0]
     models = ["M1", "M2", "M3", "M5", "M5_ABL"]
-    xlabels = ["M1\n(LR)", "M2\n(RF)", "M3\n(XGB)", "M5\n(BN+HGB)", "M5-Abl\n(HistGB)"]
+    xlabels = ["M1\n(LR)", "M2\n(RF)", "M3\n(XGB)", "M5\n(Prior+HGB)", "M5-Abl\n(HistGB)"]
     x = np.arange(len(models))
     w = 0.36
     ga = n3["task_a"]["geo_cv_5fold"]["summary"]
@@ -317,8 +317,8 @@ def fig6_geo_and_fairness(n3):
     mb = [gb[m]["roc_auc_mean"] for m in models]
     sb = [gb[m]["roc_auc_sd"] for m in models]
 
-    b1 = ax.bar(x - w / 2, ma, w, yerr=sa, capsize=4, color="#0F766E", alpha=0.88, label="Tarea A: Morbilidad Neonatal")
-    b2 = ax.bar(x + w / 2, mb, w, yerr=sb, capsize=4, color="#DC2626", alpha=0.88, label="Tarea B: CPN Inadecuado (<6)")
+    b1 = ax.bar(x - w / 2, ma, w, yerr=sa, capsize=4, color="#0F766E", alpha=0.88, label="Tarea A: Desenlace Neonatal (t₁)")
+    b2 = ax.bar(x + w / 2, mb, w, yerr=sb, capsize=4, color="#DC2626", alpha=0.88, label="Tarea B: CPN Insuficiente <6 (t₁)")
     for bars in [b1, b2]:
         for bar in bars:
             h = bar.get_height()
@@ -327,16 +327,16 @@ def fig6_geo_and_fairness(n3):
     ax.set_xticks(x)
     ax.set_xticklabels(xlabels)
     ax.set_ylim(0.50, 0.74)
-    ax.set_ylabel("ROC-AUC Externo (Media ± DE, 5 Pliegues)")
-    ax.set_title("A) Validación Geográfica Externa 5-Fold (25 Dptos.)", pad=10)
+    ax.set_ylabel("ROC-AUC IECV (Media ± DE, 5 Pliegues)")
+    ax.set_title("A) Validación Interna-Externa IECV 5-Fold (25 Dptos.)", pad=10)
     ax.grid(axis="y", alpha=0.25, linestyle=":")
     ax.legend(loc="upper left", frameon=True, framealpha=0.95, edgecolor="#CBD5E1")
 
-    # Panel B: Comprehensive Fairness under Youden threshold (TPR & Specificity across Rural/Urban & Macro-regions)
+    # Panel B: Exploratory Fairness under Youden threshold (TPR & Specificity across Rural/Urban & Selva)
     ax = axes[1]
     fa = n3["task_a"]["fairness_youden"]
     fb = n3["task_b"]["fairness_youden"]
-    groups = ["Rural\n(T. A)", "Urbano\n(T. A)", "Selva\n(T. A)", "Rural\n(T. B)", "Urbano\n(T. B)", "Selva\n(T. B)"]
+    groups = ["Rural\n(T. A)", "Urbano\n(T. A)", "Selva*\n(T. A)", "Rural\n(T. B)", "Urbano\n(T. B)", "Selva*\n(T. B)"]
     sub_objs = [fa["rural"], fa["urban"], fa["regions"]["Selva"], fb["rural"], fb["urban"], fb["regions"]["Selva"]]
     tprs = [s["tpr"] for s in sub_objs]
     specs = [s["spec"] for s in sub_objs]
@@ -348,15 +348,17 @@ def fig6_geo_and_fairness(n3):
     ax.bar(xg, tprs, wg, color="#059669", label="Sensibilidad (TPR)")
     ax.bar(xg + wg, specs, wg, color="#D97706", label="Especificidad (TNR)")
     ax.axvline(2.5, color="#64748B", ls="--", lw=1.3)
-    ax.text(1.0, 1.13, "Tarea A (M2 · Youden=0,26)\nDR = 0,250", ha="center", va="top", fontsize=9.0, fontweight="bold", color="#0F766E")
-    ax.text(4.0, 1.13, "Tarea B (M5 · Youden=0,10)\nDR = 1,017", ha="center", va="top", fontsize=9.0, fontweight="bold", color="#B91C1C")
+    ax.text(1.0, 1.15, "Tarea A (M2 · Youden=0,26)\nDR = 0,250 [0,14–0,36]", ha="center", va="top", fontsize=8.6, fontweight="bold", color="#0F766E")
+    ax.text(4.0, 1.15, "Tarea B (M5 t₁ · Youden=0,10)\nDR = 1,017 [0,77–1,27]", ha="center", va="top", fontsize=8.6, fontweight="bold", color="#B91C1C")
+    ax.text(2.5, -0.17, "*Selva en Test = 1 departamento (Amazonas); análisis exploratorio (IC_estrat V022×V021)",
+            ha="center", va="top", fontsize=8.2, style="italic", color="#475569", transform=ax.get_xaxis_transform())
     ax.set_xticks(xg)
     ax.set_xticklabels(groups)
-    ax.set_ylim(0.0, 1.17)
+    ax.set_ylim(0.0, 1.19)
     ax.set_ylabel("Desempeño en Test (n = 3.120)")
-    ax.set_title("B) Equidad Multidimensional bajo Umbral Youden", pad=10)
+    ax.set_title("B) Equidad Exploratoria bajo Umbral Youden", pad=10)
     ax.grid(axis="y", alpha=0.25, linestyle=":")
-    ax.legend(loc="lower right", frameon=True, framealpha=0.95, edgecolor="#CBD5E1", fontsize=8.8)
+    ax.legend(loc="lower right", frameon=True, framealpha=0.95, edgecolor="#CBD5E1", fontsize=8.6)
 
     fig.tight_layout(w_pad=2.2)
     fig.savefig(FIG_DIR / "figura6_disparidad_territorial.png", dpi=600, bbox_inches="tight")
