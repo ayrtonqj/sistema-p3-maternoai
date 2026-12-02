@@ -323,10 +323,10 @@ def main():
         prec, rec, _ = precision_recall_curve(y_te_a, probs_a[code])
         ap = average_precision_score(y_te_a, probs_a[code])
         ax1.plot(rec, prec, lw=1.8 if code in ("M2", "M3") else 1.2, color=colors[code],
-                 label=f"Comp. {labels_a[code]} (PR-AUC={fmt_es(ap)})")
+                 label=f"Comp. {labels_a[code]} (PR={fmt_es(ap, 4)})")
     prec_b, rec_b, _ = precision_recall_curve(y_te_bpn, p_bpn_m3)
     ap_b = average_precision_score(y_te_bpn, p_bpn_m3)
-    ax1.plot(rec_b, prec_b, "--", lw=1.9, color="#7C3AED", label=f"BPN OMS M3 (PR={fmt_es(ap_b)}; basal 6,03 %)")
+    ax1.plot(rec_b, prec_b, "--", lw=1.9, color="#7C3AED", label=f"BPN OMS M3 (PR={fmt_es(ap_b, 4)}; basal 6,03 %)")
     ax1.axhline(prev_a, color="k", ls=":", lw=1.0, label=f"Basal compuesto ({fmt_es(prev_a*100, 2)} %)")
     ax1.set_title("A) Tarea A: Curvas PR (Compuesto vs. BPN OMS)")
     ax1.set_xlabel("Sensibilidad (Recall)")
@@ -419,7 +419,12 @@ def main():
         [r["mean_abs_shap"] for r in ta_top],
         color=["#0072B2" if "DSS" in r["cat"] else "#D55E00" for r in ta_top],
     )
-    ax1.set_title("A) Tarea A (M2, 25 ent.): Top 10 asociativo |SHAP|\n(Azul = DSS 57,0 %; Naranja = Clínico-Obstétricas 43,0 %)")
+    legend_a = [
+        Patch(facecolor="#0072B2", label="DSS / Territorial (57,0 %)"),
+        Patch(facecolor="#D55E00", label="Clínico-Obstétricas (43,0 %)"),
+    ]
+    ax1.legend(handles=legend_a, loc="lower right", frameon=True, fontsize=7.4)
+    ax1.set_title("A) Compuesto operacional (M2, 25 ent.): Top 10 asociativo |SHAP|\n(Azul = DSS 57,0 %; Naranja = Clínico-Obstétricas 43,0 %)")
     ax1.set_xlabel("Impacto medio absoluto |SHAP| en predict_proba")
     ax1.grid(axis="x", alpha=0.25)
 
@@ -462,7 +467,7 @@ def main():
     hi_a = [s["w_auc_ci95_strat"][1] for _, s in sub_entries]
     xp = np.arange(len(sub_labels))
     yerr_a = [np.array(w_a) - np.array(lo_a), np.array(hi_a) - np.array(w_a)]
-    ax1.errorbar(xp, w_a, yerr=yerr_a, fmt="o-", color="#0072B2", lw=1.8, capsize=4, label="Compuesto — M2 (W-AUC e IC 95 %)")
+    ax1.errorbar(xp, w_a, yerr=yerr_a, fmt="o", color="#0072B2", markersize=6.0, elinewidth=1.8, capsize=4, label="Compuesto — M2 (W-AUC e IC 95 %)")
     ax1.axhline(0.50, color="gray", ls="--", lw=0.9, label="Azar (0,500)")
     ax1.axhline(sm_m2["w_auc"], color="#0072B2", ls=":", lw=1.1, alpha=0.8, label=f"Global Prueba M2 (W-AUC = {fmt_es(sm_m2['w_auc'])})")
     ax1.set_xticks(xp)
